@@ -1,0 +1,473 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif; color: #2d3748; background: #fff; -webkit-font-smoothing: antialiased; }
+  .bn { font-family: 'Noto Sans Bengali', 'Inter', sans-serif; }
+
+  /* PROMO BANNER - Paleovalley exact style */
+  .promo { background: #3a5a40; color: #fff; text-align: center; padding: 10px 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.3px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .promo a { color: #a3d977; text-decoration: underline; cursor: pointer; font-weight: 700; }
+
+  /* NAV - Paleovalley style */
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 64px; background: #fff; border-bottom: 1px solid #e8e8e8; position: sticky; top: 0; z-index: 100; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .nav-logo img { height: 38px; width: auto; }
+  .nav-logo-text { font-size: 20px; font-weight: 800; color: #2d3748; letter-spacing: -0.5px; }
+  .nav-center { display: flex; gap: 28px; align-items: center; }
+  .nav-center a { font-size: 13px; font-weight: 600; color: #4a5568; text-decoration: none; cursor: pointer; transition: color 0.15s; white-space: nowrap; }
+  .nav-center a:hover { color: #38a169; }
+  .nav-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+  .lang-toggle { background: #f0fdf4; border: 1px solid #c6f6d5; color: #2f855a; padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+  .lang-toggle:hover { background: #c6f6d5; }
+  .nav-icon { font-size: 18px; cursor: pointer; color: #4a5568; }
+  .cart-wrap { position: relative; }
+  .cart-badge { position: absolute; top: -6px; right: -8px; background: #38a169; color: #fff; border-radius: 50%; width: 16px; height: 16px; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  /* HERO - Full-width with overlay */
+  .hero { position: relative; width: 100%; height: 580px; overflow: hidden; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-gradient { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(13,33,55,0.93) 0%, rgba(13,33,55,0.82) 30%, rgba(13,33,55,0.45) 58%, rgba(13,33,55,0.18) 75%, transparent 100%); }
+  .hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 0 80px; max-width: 600px; }
+  .hero-uk-badge { width: 80px; height: 80px; margin-bottom: 20px; }
+  .hero h1 { font-family: 'Noto Sans Bengali', sans-serif; font-size: 40px; font-weight: 800; line-height: 1.22; color: #fff; margin-bottom: 6px; }
+  .hero h1 em { font-style: normal; color: #a3d977; }
+  .hero-sub-en { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.55); margin-bottom: 18px; }
+  .hero-desc { font-family: 'Noto Sans Bengali', sans-serif; font-size: 14.5px; line-height: 1.7; color: rgba(255,255,255,0.78); margin-bottom: 30px; max-width: 480px; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn-green { background: #38a169; color: #fff; border: none; padding: 14px 36px; border-radius: 6px; font-family: 'Noto Sans Bengali', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.15s; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-green:hover { background: #2f855a; }
+  .btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.35); padding: 13px 28px; border-radius: 6px; font-family: 'Noto Sans Bengali', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color 0.15s; }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.7); }
+
+  /* SECTION HEADINGS - Paleovalley style uppercase */
+  .sh { text-align: center; padding-bottom: 36px; }
+  .sh h2 { font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: #2d3748; }
+  .sh .sh-bn { font-family: 'Noto Sans Bengali', sans-serif; font-size: 15px; color: #718096; font-weight: 500; margin-top: 6px; }
+
+  /* PRODUCT GRID - Paleovalley style */
+  .products { padding: 56px 48px 64px; background: #fff; }
+  .pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; max-width: 1120px; margin: 0 auto; }
+  .pcard { text-align: center; cursor: pointer; }
+  .pcard:hover .pimg img { transform: scale(1.04); }
+  .pimg { width: 100%; aspect-ratio: 1/1; border-radius: 10px; overflow: hidden; margin-bottom: 14px; background: #f7faf7; display: flex; align-items: center; justify-content: center; }
+  .pimg img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
+  .pcard .pbn { font-family: 'Noto Sans Bengali', sans-serif; font-size: 13px; font-weight: 600; color: #718096; margin-bottom: 1px; }
+  .pcard h3 { font-size: 14.5px; font-weight: 700; color: #2d3748; margin-bottom: 3px; line-height: 1.35; }
+  .pcard .pmeta { font-size: 12px; color: #a0aec0; margin-bottom: 6px; }
+  .pcard .pmeta-bn { font-family: 'Noto Sans Bengali', sans-serif; font-size: 12px; color: #718096; margin-bottom: 6px; line-height: 1.4; }
+  .pcard .pprice { font-size: 17px; font-weight: 800; color: #38a169; margin-bottom: 12px; }
+  .shop-btn { display: inline-block; background: #38a169; color: #fff; padding: 9px 26px; border-radius: 5px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; cursor: pointer; transition: background 0.15s; }
+  .shop-btn:hover { background: #2f855a; }
+
+  /* LANDSCAPE DIVIDER */
+  .landscape { width: 100%; height: 90px; background: #111; display: block; }
+
+  /* CATEGORY SECTION */
+  .categories { padding: 56px 48px 64px; background: #fff; }
+  .catgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1120px; margin: 0 auto; }
+  .ccard { border-radius: 10px; overflow: hidden; position: relative; height: 260px; cursor: pointer; }
+  .ccard img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+  .ccard:hover img { transform: scale(1.06); }
+  .ccard-ov { position: absolute; bottom: 0; left: 0; right: 0; padding: 18px 16px; background: linear-gradient(transparent, rgba(0,0,0,0.72)); color: #fff; }
+  .ccard-ov h3 { font-size: 15px; font-weight: 700; }
+  .ccard-ov .cat-bn { font-family: 'Noto Sans Bengali', sans-serif; font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+  .ccard-ov .cat-cta { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #a3d977; margin-top: 6px; text-decoration: underline; }
+
+  /* VALUE PROPS - 3 columns */
+  .vprops { padding: 56px 48px; background: #f9fafb; }
+  .vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; max-width: 960px; margin: 0 auto; text-align: center; }
+  .vitem h3 { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: #2d3748; margin: 14px 0 10px; }
+  .vitem p { font-family: 'Noto Sans Bengali', sans-serif; font-size: 13px; color: #718096; line-height: 1.65; }
+  .vitem img { width: 68px; height: 68px; border-radius: 50%; }
+
+  /* SUBSCRIBE */
+  .subscribe { background: #38a169; padding: 48px; color: #fff; }
+  .sub-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 48px; }
+  .sub-text { flex: 1; }
+  .sub-text h2 { font-family: 'Noto Sans Bengali', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .sub-text .sub-bn { font-family: 'Noto Sans Bengali', sans-serif; font-size: 13px; color: rgba(255,255,255,0.8); margin-bottom: 16px; }
+  .sub-text ul { list-style: none; font-family: 'Noto Sans Bengali', sans-serif; font-size: 13.5px; line-height: 2.1; }
+  .sub-text li::before { content: "✓ "; font-weight: 700; }
+  .sub-img { flex: 0 0 240px; }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 56px 48px 64px; background: #fff; }
+  .test-hdr { text-align: center; margin-bottom: 32px; }
+  .test-stars { color: #ecc94b; font-size: 16px; letter-spacing: 2px; margin-bottom: 8px; }
+  .tgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1060px; margin: 0 auto; }
+  .tcard { padding: 24px; border: 1px solid #e8e8e8; border-radius: 10px; }
+  .tcard .tq { font-size: 32px; color: #38a169; line-height: 1; margin-bottom: 6px; font-family: Georgia, serif; }
+  .tcard .ts { color: #ecc94b; font-size: 13px; letter-spacing: 1px; margin-bottom: 8px; }
+  .tcard blockquote { font-family: 'Noto Sans Bengali', sans-serif; font-size: 13px; color: #4a5568; line-height: 1.75; margin-bottom: 14px; }
+  .tcard .ta { font-family: 'Noto Sans Bengali', sans-serif; font-size: 13px; font-weight: 700; color: #2d3748; }
+  .tcard .tl { font-size: 11px; color: #a0aec0; margin-top: 2px; }
+
+  /* FOUNDER */
+  .founder { position: relative; height: 340px; overflow: hidden; }
+  .founder-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55); }
+  .founder-ov { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; }
+  .founder-ov h3 { font-family: 'Noto Sans Bengali', sans-serif; font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+  .founder-ov .f-bn { font-family: 'Noto Sans Bengali', sans-serif; font-size: 14px; color: rgba(255,255,255,0.75); max-width: 480px; margin: 0 auto 18px; line-height: 1.6; }
+
+  /* FOOTER */
+  .footer { background: #f9fafb; border-top: 1px solid #e2e8f0; }
+  .ft-bar { height: 4px; background: linear-gradient(90deg, #38a169 0%, #2f855a 50%, #38a169 100%); }
+  .ft-main { padding: 40px 48px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.5fr; gap: 36px; max-width: 1120px; margin: 0 auto; }
+  .ft-col h4 { font-family: 'Noto Sans Bengali', sans-serif; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #2d3748; margin-bottom: 14px; }
+  .ft-col a { font-family: 'Noto Sans Bengali', sans-serif; display: block; font-size: 13px; color: #718096; text-decoration: none; line-height: 2.1; transition: color 0.15s; }
+  .ft-col a:hover { color: #38a169; }
+  .ft-news input { width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-family: 'Noto Sans Bengali', sans-serif; font-size: 13px; margin-bottom: 8px; }
+  .ft-news button { width: 100%; background: #38a169; color: #fff; border: none; padding: 10px; border-radius: 6px; font-family: 'Noto Sans Bengali', sans-serif; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .ft-bottom { border-top: 1px solid #e2e8f0; padding: 16px 48px; text-align: center; font-size: 11px; color: #a0aec0; }
+  .ft-pay { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 6px; font-size: 11px; color: #a0aec0; }
+  .ft-pay span { padding: 3px 8px; background: #edf2f7; border-radius: 3px; font-weight: 600; color: #718096; font-size: 10px; }
+</style>
+
+<!-- PROMO BANNER -->
+<div class="promo">
+  🎊 <span class="bn">প্রথম অর্ডারে <strong>২০% ছাড়</strong></span>
+  &nbsp;|&nbsp; Save 20% on first order
+  &nbsp;&nbsp;<a class="bn">অফার দেখুন</a>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <img src="http://localhost:8080/images/brand/projonmo-logo.png" alt="Projonmo">
+    <span class="nav-logo-text">Projonmo</span>
+  </div>
+  <div class="nav-center">
+    <a class="bn" href="#">মাল্টিভিটামিন</a>
+    <a class="bn" href="#">হাই পারফরম্যান্স</a>
+    <a class="bn" href="#">তারুণ্য ও ঔজ্বল্য</a>
+    <a class="bn" href="#">মা ও শিশু</a>
+    <a href="#">All Products</a>
+    <a class="bn" href="#">যোগাযোগ</a>
+  </div>
+  <div class="nav-right">
+    <button class="lang-toggle">EN / বাং</button>
+    <span class="nav-icon">🔍</span>
+    <span class="nav-icon">👤</span>
+    <span class="nav-icon cart-wrap">🛒<span class="cart-badge">0</span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-img" src="http://localhost:8080/images/brand/hero-family.png" alt="">
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <img class="hero-uk-badge" src="http://localhost:8080/images/brand/uk-imported-badge.png" alt="100% Imported from UK">
+    <h1 class="bn">পরিবারের প্রতিটি সদস্যের জন্য<br><em>বিশ্বস্ত পুষ্টি</em></h1>
+    <div class="hero-sub-en">Trusted nutrition for every member of your family</div>
+    <p class="hero-desc bn">
+      যুক্তরাজ্য থেকে সরাসরি আমদানিকৃত অরিজিনাল সাপ্লিমেন্ট। শিশু থেকে বৃদ্ধ — জীবনের প্রতিটি পর্যায়ে সুস্থতার সঙ্গী। সারা বাংলাদেশে হোম ডেলিভারি।
+    </p>
+    <div class="hero-btns">
+      <button class="btn-green bn">এখনই কিনুন →</button>
+      <button class="btn-ghost bn">ক্যাটাগরি দেখুন</button>
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section class="products">
+  <div class="sh">
+    <h2>Best Sellers</h2>
+    <div class="sh-bn bn">সবচেয়ে জনপ্রিয় পণ্যসমূহ</div>
+  </div>
+  <div class="pgrid">
+    <!-- Omega-3 -->
+    <div class="pcard">
+      <div class="pimg"><img src="http://localhost:8080/images/products/omega-3-fish-oil.jpg" alt="Omega-3 Fish Oil"></div>
+      <div class="pbn bn">ওমেগা-৩ ফিশ অয়েল</div>
+      <h3>Now Foods Omega-3</h3>
+      <div class="pmeta">100 Softgel</div>
+      <div class="pmeta-bn bn">হার্ট ও মস্তিষ্কের সুরক্ষায় EPA & DHA</div>
+      <div class="pprice">৳ ৩,৮৫০</div>
+      <span class="shop-btn bn">Shop Now</span>
+    </div>
+    <!-- Magnesium -->
+    <div class="pcard">
+      <div class="pimg"><img src="http://localhost:8080/images/products/magnesium-glycinate.jpg" alt="Magnesium Glycinate"></div>
+      <div class="pbn bn">ম্যাগনেসিয়াম গ্লাইসিনেট</div>
+      <h3>Now Foods Magnesium Glycinate</h3>
+      <div class="pmeta">180 Tablets</div>
+      <div class="pmeta-bn bn">পেশি ও স্নায়ুর স্বাভাবিক কার্যক্রমে সহায়তা</div>
+      <div class="pprice">৳ ৫,৬০০</div>
+      <span class="shop-btn bn">Shop Now</span>
+    </div>
+    <!-- Centrum Men -->
+    <div class="pcard">
+      <div class="pimg"><img src="http://localhost:8080/images/products/centrum-men.jpg" alt="Centrum Men"></div>
+      <div class="pbn bn">সেন্ট্রাম মেন</div>
+      <h3>Centrum Men Multivitamin</h3>
+      <div class="pmeta">60 Tablets</div>
+      <div class="pmeta-bn bn">এনার্জি, পেশি ও মানসিক স্বাস্থ্যের জন্য</div>
+      <div class="pprice">৳ ৩,০০০</div>
+      <span class="shop-btn bn">Shop Now</span>
+    </div>
+    <!-- Collagen -->
+    <div class="pcard">
+      <div class="pimg"><img src="http://localhost:8080/images/products/collagen-peptides.jpg" alt="Collagen Peptides"></div>
+      <div class="pbn bn">ভাইটাল প্রোটিন কোলাজেন পেপটাইডস</div>
+      <h3>Vital Proteins Collagen Peptides</h3>
+      <div class="pmeta">264 Gm</div>
+      <div class="pmeta-bn bn">ত্বকের তারুণ্য, চুল ও নখের সুরক্ষায়</div>
+      <div class="pprice">৳ ৭,৫০০</div>
+      <span class="shop-btn bn">Shop Now</span>
+    </div>
+  </div>
+</section>
+
+<!-- LANDSCAPE -->
+<div class="landscape">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
+    <rect width="1440" height="90" fill="#111"/>
+    <path d="M0,90 L0,52 Q140,22 280,44 Q420,66 560,36 Q700,8 840,40 Q980,70 1120,32 Q1260,8 1440,48 L1440,90Z" fill="#1e3d2b"/>
+    <path d="M0,90 L0,60 Q180,36 360,56 Q540,76 720,48 Q900,22 1080,52 Q1260,78 1440,58 L1440,90Z" fill="#2d5a3a"/>
+    <path d="M0,90 L0,72 Q240,56 480,70 Q720,86 960,66 Q1200,50 1440,68 L1440,90Z" fill="#3a7a4a"/>
+    <g fill="#152e1f">
+      <polygon points="50,48 56,26 62,48"/><polygon points="95,52 101,34 107,52"/>
+      <polygon points="160,54 166,36 172,54"/><polygon points="230,46 236,28 242,46"/>
+      <polygon points="320,50 326,32 332,50"/><polygon points="410,44 416,26 422,44"/>
+      <polygon points="500,48 506,30 512,48"/><polygon points="590,42 596,24 602,42"/>
+      <polygon points="680,46 686,28 692,46"/><polygon points="780,40 786,22 792,40"/>
+      <polygon points="870,46 876,28 882,46"/><polygon points="960,42 966,24 972,42"/>
+      <polygon points="1050,38 1056,20 1062,38"/><polygon points="1140,44 1146,26 1152,44"/>
+      <polygon points="1230,40 1236,22 1242,40"/><polygon points="1320,44 1326,26 1332,44"/>
+      <polygon points="1400,46 1406,28 1412,46"/>
+    </g>
+  </svg>
+</div>
+
+<!-- NEW ARRIVALS -->
+<section class="products">
+  <div class="sh">
+    <h2>New Arrivals</h2>
+    <div class="sh-bn bn">নতুন সংযোজিত পণ্য</div>
+  </div>
+  <div class="pgrid">
+    <!-- D3+K2 -->
+    <div class="pcard">
+      <div class="pimg"><img src="http://localhost:8080/images/products/vitamin-d3-k2-now.jpg" alt="Vitamin D3+K2"></div>
+      <div class="pbn bn">ভিটামিন ডি৩ + কে২</div>
+      <h3>Now Foods Vitamin D3 + K2</h3>
+      <div class="pmeta">120 Capsules (1000 IU)</div>
+      <div class="pmeta-bn bn">হাড়ের স্বাস্থ্য ও রোগ প্রতিরোধে ক্ষমতায়</div>
+      <div class="pprice">৳ ৪,৬০০</div>
+      <span class="shop-btn">Shop Now</span>
+    </div>
+    <!-- Hair Gummies -->
+    <div class="pcard">
+      <div class="pimg"><img src="http://localhost:8080/images/products/hair-skin-nails-gummies.jpg" alt="Hair Skin Nails"></div>
+      <div class="pbn bn">হেয়ার, স্কিন ও নেইল গামিজ</div>
+      <h3>Nature's Bounty Hair, Skin & Nails</h3>
+      <div class="pmeta">60 Gummies</div>
+      <div class="pmeta-bn bn">চুল, ত্বক ও নখের যত্নে বিশেষ ফর্মুলা</div>
+      <div class="pprice">৳ ৫,২০০</div>
+      <span class="shop-btn">Shop Now</span>
+    </div>
+    <!-- Centrum Women -->
+    <div class="pcard">
+      <div class="pimg"><img src="http://localhost:8080/images/products/centrum-women.jpg" alt="Centrum Women"></div>
+      <div class="pbn bn">সেন্ট্রাম উইমেন</div>
+      <h3>Centrum Women Multivitamin</h3>
+      <div class="pmeta">60 Tablets</div>
+      <div class="pmeta-bn bn">হাড়ের শক্তি, সৌন্দর্য ও দৈনন্দিন পুষ্টি</div>
+      <div class="pprice">৳ ৩,০০০</div>
+      <span class="shop-btn">Shop Now</span>
+    </div>
+    <!-- Gold Standard -->
+    <div class="pcard">
+      <div class="pimg"><img src="http://localhost:8080/images/products/gold-standard-whey.jpg" alt="Gold Standard Whey"></div>
+      <div class="pbn bn">গোল্ড স্ট্যান্ডার্ড হোয়েই প্রোটিন</div>
+      <h3>Optimum Nutrition Gold Standard</h3>
+      <div class="pmeta">465 Gm (Chocolate)</div>
+      <div class="pmeta-bn bn">কর্মক্ষমতা বৃদ্ধি ও পেশি পুনরুদ্ধারে</div>
+      <div class="pprice">৳ ৩,৪০০</div>
+      <span class="shop-btn">Shop Now</span>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="sh">
+    <h2>Shop by Category</h2>
+    <div class="sh-bn bn">আপনার প্রয়োজন অনুযায়ী বেছে নিন</div>
+  </div>
+  <div class="catgrid">
+    <div class="ccard">
+      <img src="http://localhost:8080/images/brand/category-multivitamin.png" alt="Multivitamin">
+      <div class="ccard-ov">
+        <h3>Multivitamin</h3>
+        <div class="cat-bn bn">দৈনন্দিন পুষ্টির সম্পূর্ণ সমাধান — ৯টি পণ্য</div>
+        <div class="cat-cta bn">এখানে ক্লিক করুন</div>
+      </div>
+    </div>
+    <div class="ccard">
+      <img src="http://localhost:8080/images/brand/category-high-performance.png" alt="High Performance">
+      <div class="ccard-ov">
+        <h3>High Performance</h3>
+        <div class="cat-bn bn">কর্মক্ষমতা ও সক্রিয় জীবনের জন্য — ৬টি পণ্য</div>
+        <div class="cat-cta bn">এখানে ক্লিক করুন</div>
+      </div>
+    </div>
+    <div class="ccard">
+      <img src="http://localhost:8080/images/brand/category-youth-radiance.png" alt="Youth & Radiance">
+      <div class="ccard-ov">
+        <h3>Youth & Radiance</h3>
+        <div class="cat-bn bn">তারুণ্য ধরে রাখতে বিশেষ যত্ন — ২টি পণ্য</div>
+        <div class="cat-cta bn">এখানে ক্লিক করুন</div>
+      </div>
+    </div>
+    <div class="ccard">
+      <img src="http://localhost:8080/images/brand/category-mother-child.png" alt="Mother & Child">
+      <div class="ccard-ov">
+        <h3>Mother & Child</h3>
+        <div class="cat-bn bn">মা ও শিশুর সুস্থতার জন্য — ২টি পণ্য</div>
+        <div class="cat-cta bn">এখানে ক্লিক করুন</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPS -->
+<section class="vprops">
+  <div class="vgrid">
+    <div class="vitem">
+      <img src="http://localhost:8080/images/brand/uk-imported-badge.png" alt="UK Imported">
+      <h3>100% UK Imported</h3>
+      <p class="bn">সরাসরি যুক্তরাজ্য থেকে আমদানি।<br>১০০% অরিজিনাল — কোনো কমপ্রমাইজ নয়।</p>
+    </div>
+    <div class="vitem">
+      <div style="font-size:44px;line-height:1;">🔬</div>
+      <h3>Lab Tested Quality</h3>
+      <p class="bn">আন্তর্জাতিক মানের ল্যাব টেস্টিং।<br>নিরাপত্তা ও বিশুদ্ধতার গ্যারান্টি।</p>
+    </div>
+    <div class="vitem">
+      <div style="font-size:44px;line-height:1;">👨‍👩‍👧‍👦</div>
+      <h3 class="bn">পুরো পরিবারের পুষ্টি</h3>
+      <p class="bn">গর্ভকালীন থেকে বার্ধক্য —<br>জীবনের প্রতিটি পর্যায়ে সুস্থতার সঙ্গী।</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="subscribe">
+  <div class="sub-inner">
+    <div class="sub-text">
+      <h2 class="bn">নিয়মিত অর্ডারে সাশ্রয়ী মূল্যে পুষ্টি নিশ্চিত করুন</h2>
+      <div class="sub-bn bn">সাবস্ক্রাইব করলে প্রতি অর্ডারে ছাড়, স্টক শেষ হওয়ার চিন্তা নেই।</div>
+      <ul class="bn">
+        <li>প্রতি অর্ডারে ১৫% ছাড়</li>
+        <li>পণ্য ফুরিয়ে যাওয়ার চিন্তা নেই</li>
+        <li>যেকোনো সময় পরিবর্তন বা বাতিল করুন</li>
+        <li>সাবস্ক্রিপশনে ফ্রি ডেলিভারি</li>
+      </ul>
+    </div>
+    <div class="sub-img">
+      <img src="http://localhost:8080/images/products/centrum-advance-100.jpg" alt="Subscribe" style="width:100%;border-radius:10px;">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="test-hdr">
+    <div class="test-stars">★★★★★</div>
+    <div class="sh" style="margin-bottom:0;padding-bottom:0;">
+      <h2 class="bn">গ্রাহকদের বিশ্বাস ও ভালোবাসা</h2>
+      <div class="sh-bn bn" style="margin-top:4px;">৫,০০০+ রেটিং</div>
+    </div>
+  </div>
+  <div class="tgrid">
+    <div class="tcard">
+      <div class="tq">"</div>
+      <div class="ts">★★★★★</div>
+      <blockquote class="bn">
+        অসাধারণ মান! আমার পরিবারের সবাই সেন্ট্রাম ব্যবহার করছে। UK থেকে আমদানিকৃত বলে মান নিয়ে কোনো সন্দেহ নেই। ডেলিভারিও সময়মতো হয়েছে।
+      </blockquote>
+      <div class="ta bn">রাহেলা বেগম</div>
+      <div class="tl bn">ঢাকা, বাংলাদেশ</div>
+    </div>
+    <div class="tcard">
+      <div class="tq">"</div>
+      <div class="ts">★★★★★</div>
+      <blockquote>
+        Genuine UK products with authentic quality. The Omega-3 and Magnesium have made a real difference in my daily energy levels. Projonmo is highly recommended!
+      </blockquote>
+      <div class="ta">Ahmed Karim</div>
+      <div class="tl">Chittagong, Bangladesh</div>
+    </div>
+    <div class="tcard">
+      <div class="tq">"</div>
+      <div class="ts">★★★★★</div>
+      <blockquote class="bn">
+        গর্ভাবস্থায় প্রেগনা কেয়ার নিচ্ছি, ডাক্তারও পরামর্শ দিয়েছেন। এত ভালো মানের অরিজিনাল সাপ্লিমেন্ট বাংলাদেশে পাওয়া যায় ভাবিনি! ধন্যবাদ প্রজন্ম।
+      </blockquote>
+      <div class="ta bn">ফাতেমা আক্তার</div>
+      <div class="tl bn">সিলেট, বাংলাদেশ</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder">
+  <img class="founder-bg" src="http://localhost:8080/images/brand/hero-family.png" alt="">
+  <div class="founder-ov">
+    <div>
+      <h3 class="bn">প্রজন্ম কেন আলাদা?</h3>
+      <div class="f-bn bn">কেন হাজার হাজার স্বাস্থ্য সচেতন বাংলাদেশি পরিবার প্রজন্মকে বিশ্বাস করে — জানুন।</div>
+      <button class="btn-green bn">বিস্তারিত জানুন →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="ft-bar"></div>
+  <div class="ft-main">
+    <div class="ft-col">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+        <img src="http://localhost:8080/images/brand/projonmo-logo.png" alt="Projonmo" style="height:28px;">
+        <span style="font-weight:800;font-size:17px;color:#2d3748;">Projonmo</span>
+      </div>
+      <p class="bn" style="font-size:12px;color:#718096;line-height:1.65;margin-bottom:10px;">যুক্তরাজ্য থেকে আমদানিকৃত প্রিমিয়াম সাপ্লিমেন্ট।<br>পরিবারের সবার জন্য বিশ্বস্ত পুষ্টি।</p>
+      <div style="display:flex;gap:8px;">
+        <a style="width:30px;height:30px;background:#e2e8f0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;">📘</a>
+        <a style="width:30px;height:30px;background:#e2e8f0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;">📸</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4 class="bn">দ্রুত লিংক</h4>
+      <a href="#" class="bn">হোম</a>
+      <a href="#" class="bn">সকল পণ্য</a>
+      <a href="#" class="bn">আমাদের সম্পর্কে</a>
+      <a href="#" class="bn">যোগাযোগ</a>
+    </div>
+    <div class="ft-col">
+      <h4 class="bn">ক্যাটাগরি</h4>
+      <a href="#" class="bn">মাল্টিভিটামিন</a>
+      <a href="#" class="bn">হাই পারফরম্যান্স</a>
+      <a href="#" class="bn">তারুণ্য ও ঔজ্বল্য</a>
+      <a href="#" class="bn">মা ও শিশু</a>
+    </div>
+    <div class="ft-col">
+      <h4 class="bn">এক্সক্লুসিভ অফার পান</h4>
+      <div class="ft-news">
+        <input type="email" placeholder="আপনার ইমেইল দিন" class="bn">
+        <button class="bn">সাবস্ক্রাইব করুন</button>
+      </div>
+      <p class="bn" style="font-size:10px;color:#a0aec0;margin-top:6px;">এক্সক্লুসিভ অফার, স্বাস্থ্য টিপস ও পণ্য আপডেট</p>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    © 2026 Projonmo. All rights reserved. | Privacy Policy | Terms & Conditions | Shipping Policy
+    <div class="ft-pay">
+      <span>bKash</span><span>Nagad</span><span>COD</span><span>Visa / Mastercard</span>
+    </div>
+  </div>
+</footer>

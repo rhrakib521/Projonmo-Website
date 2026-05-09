@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projonmo - সুস্থতার পথে পরিবারের সঙ্গী</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Noto Sans Bengali',system-ui,sans-serif;color:#2d3748;background:#fff;-webkit-font-smoothing:antialiased}
+.bn{font-family:'Noto Sans Bengali','Inter',sans-serif}
+a{text-decoration:none;color:inherit}
+
+/* ═══ PROMO BAR ═══ */
+.promo{background:#2d6a4f;color:#fff;text-align:center;padding:10px 20px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.promo a{color:#a3d977;text-decoration:underline;cursor:pointer;font-weight:700}
+
+/* ═══ NAVIGATION - Paleovalley Style ═══ */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:68px;background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:100}
+.nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-logo img{height:38px;width:auto}
+.nav-logo span{font-size:22px;font-weight:800;color:#2d3748;letter-spacing:-0.5px}
+.nav-center{display:flex;gap:28px;align-items:center}
+.nav-center a{font-size:13.5px;font-weight:600;color:#4a5568;text-decoration:none;cursor:pointer;transition:color .2s;white-space:nowrap;position:relative}
+.nav-center a:hover{color:#2d6a4f}
+.nav-center a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#2d6a4f;transition:width .2s}
+.nav-center a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:18px;flex-shrink:0}
+.nav-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;transition:background .15s;font-size:16px;position:relative}
+.nav-icon:hover{background:#f0fdf4}
+.lang-toggle{background:#f0fdf4;border:1px solid #c6f6d5;color:#2f855a;padding:5px 14px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;transition:all .15s}
+.lang-toggle:hover{background:#c6f6d5}
+.cart-badge{position:absolute;top:2px;right:2px;background:#38a169;color:#fff;border-radius:50%;width:16px;height:16px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* ═══ HERO ═══ */
+.hero{position:relative;width:100%;height:560px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,33,55,.94) 0%,rgba(13,33,55,.85) 28%,rgba(13,33,55,.5) 55%,rgba(13,33,55,.2) 72%,transparent 100%)}
+.hero-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 80px;max-width:580px}
+.hero-uk{width:76px;height:76px;margin-bottom:20px}
+.hero h1{font-family:'Noto Sans Bengali',sans-serif;font-size:38px;font-weight:800;line-height:1.25;color:#fff;margin-bottom:4px}
+.hero h1 em{font-style:normal;color:#a3d977}
+.hero-en{font-size:17px;font-weight:500;color:rgba(255,255,255,.5);margin-bottom:16px}
+.hero-desc{font-family:'Noto Sans Bengali',sans-serif;font-size:14px;line-height:1.7;color:rgba(255,255,255,.78);margin-bottom:28px;max-width:460px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-g{background:#38a169;color:#fff;border:none;padding:14px 34px;border-radius:6px;font-family:'Noto Sans Bengali',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s;display:inline-flex;align-items:center;gap:6px}
+.btn-g:hover{background:#2f855a}
+.btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35);padding:13px 26px;border-radius:6px;font-family:'Noto Sans Bengali',sans-serif;font-size:13px;font-weight:600;cursor:pointer}
+.btn-o:hover{border-color:rgba(255,255,255,.7)}
+
+/* ═══ SECTION HEADING ═══ */
+.sh{text-align:center;padding-bottom:36px}
+.sh h2{font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#2d3748}
+.sh .shb{font-family:'Noto Sans Bengali',sans-serif;font-size:15px;color:#4a5568;font-weight:500;margin-top:5px}
+
+/* ═══ PRODUCTS GRID ═══ */
+.products{padding:56px 48px 64px;background:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1120px;margin:0 auto}
+.pcard{text-align:center;cursor:pointer}
+.pcard:hover .pimg img{transform:scale(1.05)}
+.pimg{width:100%;aspect-ratio:1;border-radius:10px;overflow:hidden;margin-bottom:14px;background:linear-gradient(145deg,#f7faf7,#edf5ed);display:flex;align-items:center;justify-content:center;padding:16px}
+.pimg img{max-width:90%;max-height:90%;object-fit:contain;transition:transform .25s ease}
+.pcard .pbn{font-family:'Noto Sans Bengali',sans-serif;font-size:13.5px;font-weight:600;color:#4a5568;margin-bottom:2px}
+.pcard h3{font-size:14.5px;font-weight:700;color:#1a202c;margin-bottom:3px;line-height:1.35}
+.pcard .pmeta{font-size:12px;color:#718096;margin-bottom:2px}
+.pcard .pusp{font-family:'Noto Sans Bengali',sans-serif;font-size:12.5px;font-weight:500;color:#2d6a4f;line-height:1.4;margin-bottom:8px}
+.pcard .pprice{font-size:18px;font-weight:800;color:#276749;margin-bottom:12px}
+.shop-btn{display:inline-block;background:#38a169;color:#fff;padding:9px 28px;border-radius:5px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;cursor:pointer;transition:background .15s}
+.shop-btn:hover{background:#2f855a}
+
+/* ═══ HEALTH FACTS BANNER with SUPPLEMENT NAMES ═══ */
+.facts-banner{background:linear-gradient(135deg,#1a3a2a 0%,#0d2137 100%);padding:32px 0;overflow:hidden;position:relative}
+.facts-track{display:flex;gap:0;animation:scrollFacts 40s linear infinite;white-space:nowrap;width:max-content}
+.facts-track:hover{animation-play-state:paused}
+.fact-item{display:inline-flex;align-items:center;gap:14px;color:#fff;flex-shrink:0;padding:10px 32px;border-right:1px solid rgba(255,255,255,.12)}
+.fact-item:last-child{border-right:none}
+.fact-icon{font-size:30px;line-height:1;flex-shrink:0}
+.fact-content{display:flex;flex-direction:column}
+.fact-benefit{font-family:'Noto Sans Bengali',sans-serif;font-size:14px;font-weight:600;color:rgba(255,255,255,.95)}
+.fact-pair{display:flex;align-items:center;gap:6px;margin-top:3px}
+.fact-arrow{color:#a3d977;font-size:13px;font-weight:700}
+.fact-product{font-family:'Noto Sans Bengali',sans-serif;font-size:12.5px;font-weight:700;color:#a3d977}
+.fact-brand{font-size:11px;color:rgba(255,255,255,.5);margin-left:2px}
+.fact-source{font-size:10.5px;color:rgba(255,255,255,.35);margin-top:1px}
+@keyframes scrollFacts{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ═══ NEW ARRIVALS - HORIZONTAL SCROLLING MARQUEE ═══ */
+.new-arrivals-scroll{padding:56px 0 64px;background:#f9fafb;overflow:hidden}
+.na-track{display:flex;gap:24px;animation:scrollNA 35s linear infinite;width:max-content}
+.na-track:hover{animation-play-state:paused}
+@keyframes scrollNA{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.na-card{min-width:260px;max-width:260px;background:#fff;border-radius:12px;overflow:hidden;flex-shrink:0;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:transform .25s,box-shadow .25s;cursor:pointer}
+.na-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.na-img{width:100%;height:200px;background:linear-gradient(145deg,#f7faf7,#edf5ed);display:flex;align-items:center;justify-content:center;padding:20px}
+.na-img img{max-width:85%;max-height:85%;object-fit:contain}
+.na-info{padding:16px 18px 20px}
+.na-bn{font-family:'Noto Sans Bengali',sans-serif;font-size:13px;font-weight:600;color:#4a5568;margin-bottom:2px}
+.na-name{font-size:14px;font-weight:700;color:#1a202c;margin-bottom:3px;line-height:1.3}
+.na-size{font-size:11.5px;color:#718096;margin-bottom:6px}
+.na-benefit{font-family:'Noto Sans Bengali',sans-serif;font-size:12px;color:#2d6a4f;line-height:1.4;margin-bottom:8px}
+.na-price{font-size:17px;font-weight:800;color:#276749;margin-bottom:10px}
+.na-btn{display:inline-block;background:#38a169;color:#fff;padding:7px 22px;border-radius:5px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:background .15s}
+.na-btn:hover{background:#2f855a}
+
+/* ═══ CATEGORIES ═══ */
+.categories{padding:56px 48px 64px;background:#fff}
+.catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1120px;margin:0 auto}
+.ccard{border-radius:12px;overflow:hidden;position:relative;height:340px;cursor:pointer;border:1px solid #e8e8e8;transition:box-shadow .25s,border-color .25s}
+.ccard:hover{box-shadow:0 8px 30px rgba(0,0,0,.12);border-color:#c6f6d5}
+.ccard img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.ccard:hover img{transform:scale(1.06)}
+.ccard-ov{position:absolute;bottom:0;left:0;right:0;padding:22px;background:linear-gradient(transparent,rgba(13,33,55,.85));color:#fff}
+.ccard-ov h3{font-size:17px;font-weight:700;margin-bottom:3px}
+.ccard-ov .cat-bn{font-family:'Noto Sans Bengali',sans-serif;font-size:12px;color:rgba(255,255,255,.7)}
+.ccard-ov .cat-desc{font-family:'Noto Sans Bengali',sans-serif;font-size:12px;color:rgba(255,255,255,.6);margin-top:5px;line-height:1.45}
+.ccard-ov .cat-cta{display:inline-block;margin-top:8px;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#a3d977;text-decoration:underline;font-weight:600}
+.ccard-count{position:absolute;top:12px;right:12px;background:rgba(56,161,105,.9);color:#fff;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700}
+
+/* ═══ VALUE PROPS - 4 Items with bigger real images ═══ */
+.vprops{padding:64px 48px;background:#fff}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;max-width:1120px;margin:0 auto;text-align:center}
+.vitem{padding:24px 16px}
+.vimg-wrap{width:100px;height:100px;margin:0 auto 18px;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center}
+.vimg-wrap img{width:100%;height:100%;object-fit:cover}
+.vimg-wrap.icon-style{background:linear-gradient(135deg,#f0fdf4,#d1fae5);border:2px solid #c6f6d5}
+.vimg-wrap.icon-style svg{width:48px;height:48px;color:#2d6a4f}
+.vitem h3{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:#2d3748;margin:0 0 10px}
+.vitem p{font-family:'Noto Sans Bengali',sans-serif;font-size:13.5px;color:#4a5568;line-height:1.7}
+
+/* ═══ SUBSCRIBE - Green Themed ═══ */
+.subscribe{background:linear-gradient(135deg,#1a472a 0%,#2d6a4f 50%,#1a472a 100%);padding:64px 48px;position:relative;overflow:hidden}
+.subscribe::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:rgba(163,217,119,.08);border-radius:50%}
+.subscribe::after{content:'';position:absolute;bottom:-40px;left:10%;width:160px;height:160px;background:rgba(163,217,119,.06);border-radius:50%}
+.sub-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:56px;position:relative;z-index:2}
+.sub-text{flex:1}
+.sub-text h2{font-family:'Noto Sans Bengali',sans-serif;font-size:26px;font-weight:800;color:#fff;margin-bottom:6px}
+.sub-text .sub-sub{font-family:'Noto Sans Bengali',sans-serif;font-size:14px;color:rgba(255,255,255,.7);margin-bottom:22px;line-height:1.6}
+.sub-text ul{list-style:none;font-family:'Noto Sans Bengali',sans-serif;font-size:14px;line-height:2.4;color:rgba(255,255,255,.9)}
+.sub-text li{display:flex;align-items:center;gap:10px}
+.sub-text li .check{width:22px;height:22px;background:rgba(163,217,119,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#a3d977;font-size:13px;font-weight:700}
+.sub-form{flex:0 0 380px;text-align:center;background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:36px 32px}
+.sub-form h3{font-family:'Noto Sans Bengali',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:6px}
+.sub-form .sub-f-desc{font-family:'Noto Sans Bengali',sans-serif;font-size:12.5px;color:rgba(255,255,255,.55);margin-bottom:20px;line-height:1.5}
+.sub-form input{width:100%;padding:13px 16px;border:1px solid rgba(255,255,255,.2);border-radius:8px;font-family:'Noto Sans Bengali',sans-serif;font-size:13px;background:rgba(255,255,255,.1);color:#fff;margin-bottom:10px}
+.sub-form input::placeholder{color:rgba(255,255,255,.4)}
+.sub-form button{width:100%;background:#a3d977;color:#1a472a;border:none;padding:13px;border-radius:8px;font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s}
+.sub-form button:hover{background:#8bc96a}
+.sub-form .sub-note{font-family:'Noto Sans Bengali',sans-serif;font-size:10.5px;color:rgba(255,255,255,.35);margin-top:10px;line-height:1.4}
+.sub-img{position:absolute;right:0;bottom:-10px;width:180px;opacity:.12;pointer-events:none}
+
+/* ═══ REVIEWS - SaaS Carousel ═══ */
+.reviews{padding:56px 48px 64px;background:#fff;position:relative;overflow:hidden}
+.rev-hdr{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+.rev-score{text-align:center}
+.rev-score .big{font-size:48px;font-weight:800;color:#1a202c;line-height:1}
+.rev-score .stars{color:#ecc94b;font-size:18px;letter-spacing:2px;margin:4px 0}
+.rev-score .count{font-size:12px;color:#718096}
+.rev-divider{width:1px;height:60px;background:#e2e8f0}
+.rev-features{display:flex;gap:20px;flex-wrap:wrap}
+.rev-feat{text-align:center}
+.rev-feat .num{font-size:20px;font-weight:800;color:#276749}
+.rev-feat .lbl{font-family:'Noto Sans Bengali',sans-serif;font-size:11px;color:#718096;margin-top:2px}
+.carousel-wrap{overflow:hidden;margin:0 -48px;padding:0 48px}
+.carousel-track{display:flex;gap:20px;animation:scrollCarousel 40s linear infinite}
+.carousel-track:hover{animation-play-state:paused}
+@keyframes scrollCarousel{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.rcard{min-width:320px;max-width:320px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;flex-shrink:0;transition:box-shadow .2s}
+.rcard:hover{box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.rcard-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.rcard-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #e8e8e8}
+.rcard-name{font-size:14px;font-weight:700;color:#1a202c}
+.rcard-loc{font-family:'Noto Sans Bengali',sans-serif;font-size:11px;color:#a0aec0}
+.rcard-stars{color:#ecc94b;font-size:13px;letter-spacing:1px;margin-bottom:10px}
+.rcard blockquote{font-family:'Noto Sans Bengali',sans-serif;font-size:13px;color:#4a5568;line-height:1.7;font-style:normal}
+.rcard .verified{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#38a169;font-weight:600;margin-top:10px}
+
+/* ═══ FOUNDER ═══ */
+.founder{position:relative;height:320px;overflow:hidden}
+.founder>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5)}
+.founder-ov{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.founder-ov h3{font-family:'Noto Sans Bengali',sans-serif;font-size:24px;font-weight:800;margin-bottom:6px}
+.founder-ov .f-bn{font-family:'Noto Sans Bengali',sans-serif;font-size:14px;color:rgba(255,255,255,.75);max-width:460px;margin:0 auto 18px;line-height:1.6}
+
+/* ═══ FOOTER - Paleovalley Style ═══ */
+.footer{background:#1a2332;color:#fff}
+.ft-main{padding:48px 48px 36px;display:grid;grid-template-columns:1.8fr 1fr 1fr 1.5fr;gap:40px;max-width:1120px;margin:0 auto}
+.ft-logo-area{margin-bottom:18px}
+.ft-logo-area img{height:32px;margin-bottom:12px;filter:brightness(0) invert(1)}
+.ft-logo-area .ft-brand{font-size:20px;font-weight:800;letter-spacing:-.5px;margin-bottom:12px}
+.ft-logo-area .ft-about{font-family:'Noto Sans Bengali',sans-serif;font-size:13px;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:16px}
+.ft-social{display:flex;gap:10px}
+.ft-social a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:background .15s;font-size:14px;color:rgba(255,255,255,.6)}
+.ft-social a:hover{background:rgba(163,217,119,.2);color:#a3d977}
+.ft-col h4{font-family:'Noto Sans Bengali',sans-serif;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.4);margin-bottom:18px}
+.ft-col a{font-family:'Noto Sans Bengali',sans-serif;display:block;font-size:13.5px;color:rgba(255,255,255,.65);text-decoration:none;line-height:2.4;transition:color .15s}
+.ft-col a:hover{color:#a3d977}
+.ft-newsletter p{font-family:'Noto Sans Bengali',sans-serif;font-size:13px;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:14px}
+.ft-newsletter input{width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.15);border-radius:8px;font-family:'Noto Sans Bengali',sans-serif;font-size:13px;background:rgba(255,255,255,.06);color:#fff;margin-bottom:8px}
+.ft-newsletter input::placeholder{color:rgba(255,255,255,.3)}
+.ft-newsletter button{width:100%;background:#2d6a4f;color:#fff;border:none;padding:12px;border-radius:8px;font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:background .15s}
+.ft-newsletter button:hover{background:#38a169}
+.ft-newsletter .ft-note{font-family:'Noto Sans Bengali',sans-serif;font-size:10.5px;color:rgba(255,255,255,.3);margin-top:8px}
+.ft-divider{border:none;border-top:1px solid rgba(255,255,255,.08);margin:0 48px}
+.ft-bottom{padding:18px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:1120px;margin:0 auto}
+.ft-copy{font-size:12px;color:rgba(255,255,255,.35)}
+.ft-copy a{color:rgba(255,255,255,.45);transition:color .15s}
+.ft-copy a:hover{color:#a3d977}
+.ft-pay{display:flex;align-items:center;gap:8px}
+.ft-pay span{padding:4px 10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:4px;font-weight:600;color:rgba(255,255,255,.5);font-size:10.5px}
+</style>
+</head>
+<body>
+
+<!-- PROMO BAR -->
+<div class="promo">
+  <span class="bn">প্রথম অর্ডারে <strong>২০% ছাড়</strong></span>
+  &nbsp;|&nbsp; Save 20% on first order
+  &nbsp;&nbsp;<a class="bn">অফার দেখুন</a>
+</div>
+
+<!-- NAVIGATION - Paleovalley Style -->
+<nav class="nav">
+  <div class="nav-logo">
+    <img src="http://localhost:8080/images/brand/projonmo-logo.png" alt="Projonmo">
+    <span>Projonmo</span>
+  </div>
+  <div class="nav-center">
+    <a class="bn" href="#">মাল্টিভিটামিন</a>
+    <a class="bn" href="#">হাই পারফরম্যান্স</a>
+    <a class="bn" href="#">তারুণ্য ও ঔজ্বল্য</a>
+    <a class="bn" href="#">মা ও শিশু</a>
+    <a href="#">All Products</a>
+    <a class="bn" href="#">যোগাযোগ</a>
+  </div>
+  <div class="nav-right">
+    <button class="lang-toggle">EN / বাং</button>
+    <div class="nav-icon">🔍</div>
+    <div class="nav-icon">👤</div>
+    <div class="nav-icon">🛒<span class="cart-badge">0</span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="http://localhost:8080/images/brand/hero-family.png" alt="">
+  <div class="hero-grad"></div>
+  <div class="hero-content">
+    <img class="hero-uk" src="http://localhost:8080/images/brand/uk-imported-badge.png" alt="100% Imported from UK">
+    <h1 class="bn">সুস্থতার পথে পরিবারের<br><em>সঙ্গী প্রজন্ম</em></h1>
+    <div class="hero-en">Your family's partner in wellness</div>
+    <p class="hero-desc bn">
+      যুক্তরাজ্য থেকে সরাসরি আমদানিকৃত অরিজিনাল সাপ্লিমেন্ট। শিশু থেকে বৃদ্ধ — জীবনের প্রতিটি ধাপে সুস্থতার আশ্বাস। সারা বাংলাদেশে হোম ডেলিভারি।
+    </p>
+    <div class="hero-btns">
+      <button class="btn-g bn">অর্ডার করুন →</button>
+      <button class="btn-o bn">ক্যাটাগরি দেখুন</button>
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section class="products">
+  <div class="sh">
+    <h2>Best Sellers</h2>
+    <div class="shb bn">সবচেয়ে জনপ্রিয় পণ্য</div>
+  </div>
+  <div class="pgrid">
+    <div class="pcard">
+      <div class="pimg"><img src="http://localhost:8080/images/products/omega-3-fish-oil.jpg" alt="Omega-3"></div>
+      <div class="pbn bn">ওমেগা-৩ ফিশ অয়েল</div>
+      <h3>Now Foods Omega-3</h3>
+      <div class="pmeta">100 Softgel</div>
+      <div class="pusp bn">হার্ট ও মস্তিষ্কের সুরক্ষায় EPA & DHA</div>
+      <div class="pprice">৳ ৩,৮৫০</div>
+      <span class="shop-btn">Shop Now</span>
+    </div>
+    <div class="pcard">
+      <div class="pimg"><img src="http://localhost:8080/images/products/magnesium-glycinate.jpg" alt="Magnesium"></div>
+      <div class="pbn bn">ম্যাগনেসিয়াম গ্লাইসিনেট</div>
+      <h3>Now Foods Magnesium Glycinate</h3>
+      <div class="pmeta">180 Tablets</div>
+      <div class="pusp bn">পেশি ও স্নায়ুর কার্য্যক্রম, ক্লান্তি দূরীকরণ</div>
+      <div class="pprice">৳ ৫,৬০০</div>
+      <span class="shop-btn">Shop Now</span>
+    </div>
+    <div class="pcard">
+      <div class="pimg"><img src="http://localhost:8080/images/products/centrum-men.jpg" alt="Centrum Men"></div>
+      <div class="pbn bn">সেন্ট্রাম মেন মাল্টিভিটামিন</div>
+      <h3>Centrum Men</h3>
+      <div class="pmeta">60 Tablets</div>
+      <div class="pusp bn">এনার্জি, পেশি ও মানসিক স্বাস্থ্যের জন্য</div>
+      <div class="pprice">৳ ৩,০০০</div>
+      <span class="shop-btn">Shop Now</span>
+    </div>
+    <div class="pcard">
+      <div class="pimg"><img src="http://localhost:8080/images/products/collagen-peptides.jpg" alt="Collagen"></div>
+      <div class="pbn bn">কোলাজেন পেপটাইডস</div>
+      <h3>Vital Proteins Collagen Peptides</h3>
+      <div class="pmeta">264 Gm</div>
+      <div class="pusp bn">ত্বকের তারুণ্য, চুল ও নখের সুরক্ষায়</div>
+      <div class="pprice">৳ ৭,৫০০</div>
+      <span class="shop-btn">Shop Now</span>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTH FACTS BANNER with SUPPLEMENT PAIRINGS -->
+<div class="facts-banner">
+  <div class="facts-track">
+    <div class="fact-item"><span class="fact-icon">🦴</span><div class="fact-content"><span class="fact-benefit bn">হাড়ের শক্তি ও ক্যালসিয়াম শোষণ বাড়ায়</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">ভিটামিন ডি৩+কে২</span><span class="fact-brand">Now Foods</span></div><span class="fact-source">British Journal of Nutrition</span></div></div>
+    <div class="fact-item"><span class="fact-icon">🧠</span><div class="fact-content"><span class="fact-benefit bn">মস্তিষ্কের ক্ষমতা ও স্মৃতিশক্তি বৃদ্ধি করে</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">ওমেগা-৩ ফিশ অয়েল</span><span class="fact-brand">Now Foods</span></div><span class="fact-source">Harvard Health Publishing</span></div></div>
+    <div class="fact-item"><span class="fact-icon">💪</span><div class="fact-content"><span class="fact-benefit bn">পেশির ক্লান্তি দূর ও স্নায়ু শান্ত করে</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">ম্যাগনেসিয়াম গ্লাইসিনেট</span><span class="fact-brand">Now Foods</span></div><span class="fact-source">National Institutes of Health</span></div></div>
+    <div class="fact-item"><span class="fact-icon">✨</span><div class="fact-content"><span class="fact-benefit bn">ত্বকের বলিরেখা কমায় ও তারুণ্য ধরে রাখে</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">কোলাজেন পেপটাইডস</span><span class="fact-brand">Vital Proteins</span></div><span class="fact-source">Journal of Cosmetic Dermatology</span></div></div>
+    <div class="fact-item"><span class="fact-icon">🤰</span><div class="fact-content"><span class="fact-benefit bn">গর্ভকালীন পুষ্টি ও শিশুর বিকাশে অপরিহার্য</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">প্রেগনা কেয়ার</span><span class="fact-brand">Vitabiotics</span></div><span class="fact-source">WHO Guidelines</span></div></div>
+    <div class="fact-item"><span class="fact-icon">🫀</span><div class="fact-content"><span class="fact-benefit bn">রোগ প্রতিরোধ ক্ষমতা ও সার্বিক সুস্থতা বাড়ায়</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">সেন্ট্রাম অ্যাডভান্স</span><span class="fact-brand">Centrum</span></div><span class="fact-source">The Lancet</span></div></div>
+    <div class="fact-item"><span class="fact-icon">🏃</span><div class="fact-content"><span class="fact-benefit bn">পেশি গঠন ও ব্যায়াম পরবর্তী পুনরুদ্ধারে</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">গোল্ড স্ট্যান্ডার্ড হোয়েই</span><span class="fact-brand">Optimum Nutrition</span></div><span class="fact-source">Journal of Sports Science</span></div></div>
+    <div class="fact-item"><span class="fact-icon">👶</span><div class="fact-content"><span class="fact-benefit bn">শিশুর বয়োবৃদ্ধিতে পুষ্টির চাহিদা পূরণ</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">ওয়েলবেবি</span><span class="fact-brand">Vitabiotics</span></div><span class="fact-source">American Academy of Pediatrics</span></div></div>
+    <div class="fact-item"><span class="fact-icon">💇</span><div class="fact-content"><span class="fact-benefit bn">চুল, ত্বক ও নখের সৌন্দর্য রক্ষায় বিশেষ</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">হেয়ার স্কিন নেইল গামিজ</span><span class="fact-brand">Nature's Bounty</span></div><span class="fact-source">Dermatology Research Journal</span></div></div>
+    <!-- DUPLICATE for seamless loop -->
+    <div class="fact-item"><span class="fact-icon">🦴</span><div class="fact-content"><span class="fact-benefit bn">হাড়ের শক্তি ও ক্যালসিয়াম শোষণ বাড়ায়</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">ভিটামিন ডি৩+কে২</span><span class="fact-brand">Now Foods</span></div><span class="fact-source">British Journal of Nutrition</span></div></div>
+    <div class="fact-item"><span class="fact-icon">🧠</span><div class="fact-content"><span class="fact-benefit bn">মস্তিষ্কের ক্ষমতা ও স্মৃতিশক্তি বৃদ্ধি করে</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">ওমেগা-৩ ফিশ অয়েল</span><span class="fact-brand">Now Foods</span></div><span class="fact-source">Harvard Health Publishing</span></div></div>
+    <div class="fact-item"><span class="fact-icon">💪</span><div class="fact-content"><span class="fact-benefit bn">পেশির ক্লান্তি দূর ও স্নায়ু শান্ত করে</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">ম্যাগনেসিয়াম গ্লাইসিনেট</span><span class="fact-brand">Now Foods</span></div><span class="fact-source">National Institutes of Health</span></div></div>
+    <div class="fact-item"><span class="fact-icon">✨</span><div class="fact-content"><span class="fact-benefit bn">ত্বকের বলিরেখা কমায় ও তারুণ্য ধরে রাখে</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">কোলাজেন পেপটাইডস</span><span class="fact-brand">Vital Proteins</span></div><span class="fact-source">Journal of Cosmetic Dermatology</span></div></div>
+    <div class="fact-item"><span class="fact-icon">🤰</span><div class="fact-content"><span class="fact-benefit bn">গর্ভকালীন পুষ্টি ও শিশুর বিকাশে অপরিহার্য</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">প্রেগনা কেয়ার</span><span class="fact-brand">Vitabiotics</span></div><span class="fact-source">WHO Guidelines</span></div></div>
+    <div class="fact-item"><span class="fact-icon">🫀</span><div class="fact-content"><span class="fact-benefit bn">রোগ প্রতিরোধ ক্ষমতা ও সার্বিক সুস্থতা বাড়ায়</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">সেন্ট্রাম অ্যাডভান্স</span><span class="fact-brand">Centrum</span></div><span class="fact-source">The Lancet</span></div></div>
+    <div class="fact-item"><span class="fact-icon">🏃</span><div class="fact-content"><span class="fact-benefit bn">পেশি গঠন ও ব্যায়াম পরবর্তী পুনরুদ্ধারে</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">গোল্ড স্ট্যান্ডার্ড হোয়েই</span><span class="fact-brand">Optimum Nutrition</span></div><span class="fact-source">Journal of Sports Science</span></div></div>
+    <div class="fact-item"><span class="fact-icon">👶</span><div class="fact-content"><span class="fact-benefit bn">শিশুর বয়োবৃদ্ধিতে পুষ্টির চাহিদা পূরণ</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">ওয়েলবেবি</span><span class="fact-brand">Vitabiotics</span></div><span class="fact-source">American Academy of Pediatrics</span></div></div>
+    <div class="fact-item"><span class="fact-icon">💇</span><div class="fact-content"><span class="fact-benefit bn">চুল, ত্বক ও নখের সৌন্দর্য রক্ষায় বিশেষ</span><div class="fact-pair"><span class="fact-arrow">→</span><span class="fact-product bn">হেয়ার স্কিন নেইল গামিজ</span><span class="fact-brand">Nature's Bounty</span></div><span class="fact-source">Dermatology Research Journal</span></div></div>
+  </div>
+</div>
+
+<!-- NEW ARRIVALS - Horizontal Scrolling Marquee -->
+<section class="new-arrivals-scroll">
+  <div class="sh">
+    <h2>New Arrivals</h2>
+    <div class="shb bn">নতুন সংযোজিত পণ্য — স্ক্রল করুন বা মাউস রাখুন</div>
+  </div>
+  <div class="na-track">
+    <!-- Card 1 -->
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/vitamin-d3-k2-now.jpg" alt="D3+K2"></div>
+      <div class="na-info">
+        <div class="na-bn bn">ভিটামিন ডি৩ + কে২</div>
+        <div class="na-name">Now Foods Vitamin D3 + K2</div>
+        <div class="na-size">120 Capsules (1000 IU)</div>
+        <div class="na-benefit bn">হাড়ের শক্তি ও ক্যালসিয়াম শোষণে অপরিহার্য</div>
+        <div class="na-price">৳ ৪,৬০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/hair-skin-nails-gummies.jpg" alt="Hair Gummies"></div>
+      <div class="na-info">
+        <div class="na-bn bn">হেয়ার, স্কিন ও নেইল গামিজ</div>
+        <div class="na-name">Nature's Bounty Hair, Skin & Nails</div>
+        <div class="na-size">60 Gummies</div>
+        <div class="na-benefit bn">চুল, ত্বক ও নখের সৌন্দর্য রক্ষায় ফর্মুলা</div>
+        <div class="na-price">৳ ৫,২০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/centrum-women.jpg" alt="Centrum Women"></div>
+      <div class="na-info">
+        <div class="na-bn bn">সেন্ট্রাম উইমেন</div>
+        <div class="na-name">Centrum Women</div>
+        <div class="na-size">60 Tablets</div>
+        <div class="na-benefit bn">নারীদের হাড়ের শক্তি, ত্বক ও চুলের যত্নে</div>
+        <div class="na-price">৳ ৩,০০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/gold-standard-whey.jpg" alt="Whey"></div>
+      <div class="na-info">
+        <div class="na-bn bn">গোল্ড স্ট্যান্ডার্ড হোয়েই</div>
+        <div class="na-name">Optimum Nutrition Gold Standard</div>
+        <div class="na-size">465 Gm (Chocolate)</div>
+        <div class="na-benefit bn">পেশি গঠন ও ব্যায়াম পরবর্তী পুনরুদ্ধারে</div>
+        <div class="na-price">৳ ৩,৪০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <!-- Card 5 -->
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/pregna-care.webp" alt="Pregna Care"></div>
+      <div class="na-info">
+        <div class="na-bn bn">প্রেগনা কেয়ার</div>
+        <div class="na-name">Vitabiotics Pregna Care</div>
+        <div class="na-size">30 Tablets</div>
+        <div class="na-benefit bn">গর্ভকালীন ও স্তন্যদানকালীন মায়ের পুষ্টি</div>
+        <div class="na-price">৳ ২,৪০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <!-- Card 6 -->
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/wellbaby.jpg" alt="Wellbaby"></div>
+      <div class="na-info">
+        <div class="na-bn bn">ওয়েলবেবি</div>
+        <div class="na-name">Vitabiotics Wellbaby</div>
+        <div class="na-size">150 ml Liquid</div>
+        <div class="na-benefit bn">শিশুর বৃদ্ধি ও বিকাশের জন্য সম্পূর্ণ পুষ্টি</div>
+        <div class="na-price">৳ ২,২০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <!-- Card 7 -->
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/kirkland-d3.jpg" alt="Kirkland D3"></div>
+      <div class="na-info">
+        <div class="na-bn bn">কির্কল্যান্ড ভিটামিন ডি৩</div>
+        <div class="na-name">Kirkland Signature D3</div>
+        <div class="na-size">600 Capsules (1000 IU)</div>
+        <div class="na-benefit bn">হাড়, দাঁত ও রোগ প্রতিরোধে দীর্ঘমেয়াদী সুরক্ষা</div>
+        <div class="na-price">৳ ৪,৮০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <!-- Card 8 -->
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/centrum-advance-50.jpg" alt="Centrum 50+"></div>
+      <div class="na-info">
+        <div class="na-bn bn">সেন্ট্রাম অ্যাডভান্স ৫০+</div>
+        <div class="na-name">Centrum Advance 50+</div>
+        <div class="na-size">60 Tablets</div>
+        <div class="na-benefit bn">বয়স্কদের হাড়, হার্ট ও চোখের যত্নে বিশেষ</div>
+        <div class="na-price">৳ ৩,২০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <!-- DUPLICATE for seamless scroll -->
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/vitamin-d3-k2-now.jpg" alt="D3+K2"></div>
+      <div class="na-info">
+        <div class="na-bn bn">ভিটামিন ডি৩ + কে২</div>
+        <div class="na-name">Now Foods Vitamin D3 + K2</div>
+        <div class="na-size">120 Capsules (1000 IU)</div>
+        <div class="na-benefit bn">হাড়ের শক্তি ও ক্যালসিয়াম শোষণে অপরিহার্য</div>
+        <div class="na-price">৳ ৪,৬০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/hair-skin-nails-gummies.jpg" alt="Hair Gummies"></div>
+      <div class="na-info">
+        <div class="na-bn bn">হেয়ার, স্কিন ও নেইল গামিজ</div>
+        <div class="na-name">Nature's Bounty Hair, Skin & Nails</div>
+        <div class="na-size">60 Gummies</div>
+        <div class="na-benefit bn">চুল, ত্বক ও নখের সৌন্দর্য রক্ষায় ফর্মুলা</div>
+        <div class="na-price">৳ ৫,২০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/centrum-women.jpg" alt="Centrum Women"></div>
+      <div class="na-info">
+        <div class="na-bn bn">সেন্ট্রাম উইমেন</div>
+        <div class="na-name">Centrum Women</div>
+        <div class="na-size">60 Tablets</div>
+        <div class="na-benefit bn">নারীদের হাড়ের শক্তি, ত্বক ও চুলের যত্নে</div>
+        <div class="na-price">৳ ৩,০০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/gold-standard-whey.jpg" alt="Whey"></div>
+      <div class="na-info">
+        <div class="na-bn bn">গোল্ড স্ট্যান্ডার্ড হোয়েই</div>
+        <div class="na-name">Optimum Nutrition Gold Standard</div>
+        <div class="na-size">465 Gm (Chocolate)</div>
+        <div class="na-benefit bn">পেশি গঠন ও ব্যায়াম পরবর্তী পুনরুদ্ধারে</div>
+        <div class="na-price">৳ ৩,৪০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/pregna-care.webp" alt="Pregna Care"></div>
+      <div class="na-info">
+        <div class="na-bn bn">প্রেগনা কেয়ার</div>
+        <div class="na-name">Vitabiotics Pregna Care</div>
+        <div class="na-size">30 Tablets</div>
+        <div class="na-benefit bn">গর্ভকালীন ও স্তন্যদানকালীন মায়ের পুষ্টি</div>
+        <div class="na-price">৳ ২,৪০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/wellbaby.jpg" alt="Wellbaby"></div>
+      <div class="na-info">
+        <div class="na-bn bn">ওয়েলবেবি</div>
+        <div class="na-name">Vitabiotics Wellbaby</div>
+        <div class="na-size">150 ml Liquid</div>
+        <div class="na-benefit bn">শিশুর বৃদ্ধি ও বিকাশের জন্য সম্পূর্ণ পুষ্টি</div>
+        <div class="na-price">৳ ২,২০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/kirkland-d3.jpg" alt="Kirkland D3"></div>
+      <div class="na-info">
+        <div class="na-bn bn">কির্কল্যান্ড ভিটামিন ডি৩</div>
+        <div class="na-name">Kirkland Signature D3</div>
+        <div class="na-size">600 Capsules (1000 IU)</div>
+        <div class="na-benefit bn">হাড়, দাঁত ও রোগ প্রতিরোধে দীর্ঘমেয়াদী সুরক্ষা</div>
+        <div class="na-price">৳ ৪,৮০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+    <div class="na-card">
+      <div class="na-img"><img src="http://localhost:8080/images/products/centrum-advance-50.jpg" alt="Centrum 50+"></div>
+      <div class="na-info">
+        <div class="na-bn bn">সেন্ট্রাম অ্যাডভান্স ৫০+</div>
+        <div class="na-name">Centrum Advance 50+</div>
+        <div class="na-size">60 Tablets</div>
+        <div class="na-benefit bn">বয়স্কদের হাড়, হার্ট ও চোখের যত্নে বিশেষ</div>
+        <div class="na-price">৳ ৩,২০০</div>
+        <span class="na-btn">Shop Now</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES - Using real product images -->
+<section class="categories">
+  <div class="sh">
+    <h2>Shop by Category</h2>
+    <div class="shb bn">আপনার প্রয়োজন অনুযায়ী বেছে নিন</div>
+  </div>
+  <div class="catgrid">
+    <div class="ccard">
+      <img src="http://localhost:8080/images/products/centrum-advance-100.jpg" alt="Multivitamin">
+      <span class="ccard-count bn">৯টি পণ্য</span>
+      <div class="ccard-ov">
+        <h3 class="bn">মাল্টিভিটামিন</h3>
+        <div class="cat-bn bn">Multivitamin</div>
+        <div class="cat-desc bn">দৈনন্দিন পুষ্টির ঘাটতি পূরণে সম্পূর্ণ সমাধান। সেন্ট্রাম, ভিটামিন বুস্ট সিরিজ সহ ৯টি পণ্য।</div>
+        <div class="cat-cta bn">দেখুন →</div>
+      </div>
+    </div>
+    <div class="ccard">
+      <img src="http://localhost:8080/images/products/omega-3-fish-oil.jpg" alt="High Performance">
+      <span class="ccard-count bn">৬টি পণ্য</span>
+      <div class="ccard-ov">
+        <h3 class="bn">হাই পারফরম্যান্স</h3>
+        <div class="cat-bn bn">High Performance</div>
+        <div class="cat-desc bn">সক্রিয় জীবনের জন্য বিশেষ ফর্মুলা। ওমেগা-৩, ম্যাগনেসিয়াম, ভিটামিন ডি, প্রোটিন সহ ৬টি পণ্য।</div>
+        <div class="cat-cta bn">দেখুন →</div>
+      </div>
+    </div>
+    <div class="ccard">
+      <img src="http://localhost:8080/images/products/collagen-peptides.jpg" alt="Youth & Radiance">
+      <span class="ccard-count bn">২টি পণ্য</span>
+      <div class="ccard-ov">
+        <h3 class="bn">তারুণ্য ও ঔজ্বল্য</h3>
+        <div class="cat-bn bn">Youth & Radiance</div>
+        <div class="cat-desc bn">ত্বকের তারুণ্য ধরে রাখতে কোলাজেন ও বিউটি গামিজ। চুল, ত্বক ও নখের যত্নে।</div>
+        <div class="cat-cta bn">দেখুন →</div>
+      </div>
+    </div>
+    <div class="ccard">
+      <img src="http://localhost:8080/images/products/pregna-care.webp" alt="Mother & Child">
+      <span class="ccard-count bn">২টি পণ্য</span>
+      <div class="ccard-ov">
+        <h3 class="bn">মা ও শিশু</h3>
+        <div class="cat-bn bn">Mother & Child</div>
+        <div class="cat-desc bn">গর্ভকালীন থেকে শিশুর বয়োবৃদ্ধি — মা ও শিশুর সুস্থতার জন্য বিশেষ পুষ্টি।</div>
+        <div class="cat-cta bn">দেখুন →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPS - 4 Items with real bigger images -->
+<section class="vprops">
+  <div class="vgrid">
+    <div class="vitem">
+      <div class="vimg-wrap">
+        <img src="http://localhost:8080/images/brand/uk-imported-badge.png" alt="UK Imported">
+      </div>
+      <h3>100% UK Imported</h3>
+      <p class="bn">সরাসরি যুক্তরাজ্য থেকে আমদানি। ১০০% অরিজিনাল — কোনো নকল বা কমপ্রমাইজ নয়। প্রতিটি পণ্য যুক্তরাজ্যের ফার্মেসি স্ট্যান্ডার্ড অনুযায়ী।</p>
+    </div>
+    <div class="vitem">
+      <div class="vimg-wrap icon-style">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.5 0 2.91.37 4.15 1.02"/><path d="M21 3v6h-6"/></svg>
+      </div>
+      <h3>Lab Tested Quality</h3>
+      <p class="bn">আন্তর্জাতিক মানের ল্যাব টেস্টিং। GMP সার্টিফাইড। নিরাপত্তা, বিশুদ্ধতা ও কার্যকারিতার গ্যারান্টি সহ প্রতিটি ব্যাচ।</p>
+    </div>
+    <div class="vitem">
+      <div class="vimg-wrap">
+        <img src="http://localhost:8080/images/products/wellbaby.jpg" alt="Family Nutrition" style="object-position:center top">
+      </div>
+      <h3 class="bn">পুরো পরিবারের পুষ্টি</h3>
+      <p class="bn">গর্ভকালীন থেকে বার্ধক্য — জীবনের প্রতিটি পর্যায়ে সুস্থতার সঙ্গী। শিশু, নারী, পুরুষ ও প্রবীণদের জন্য আলাদা ফর্মুলা।</p>
+    </div>
+    <div class="vitem">
+      <div class="vimg-wrap icon-style">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <h3 class="bn">সারা দেশে হোম ডেলিভারি</h3>
+      <p class="bn">ঢাকায় ১-২ দিন, ঢাকার বাইরে ৩-৫ দিনে পৌঁছে যায়। ক্যাশ অন ডেলিভারি, বিকাশ, নগদ ও কার্ড পেমেন্ট।</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE - Green Themed -->
+<section class="subscribe">
+  <div class="sub-inner">
+    <div class="sub-text">
+      <h2 class="bn">নিয়মিত অর্ডারে সাশ্রয়ী মূল্যে পুষ্টি নিশ্চিত করুন</h2>
+      <div class="sub-sub bn">সাবস্ক্রাইব করলে প্রতি অর্ডারে ছাড়, স্টক শেষ হওয়ার চিন্তা নেই। আপনার প্রয়োজন অনুযায়ী স্বয়ংক্রিয়ভাবে পণ্য পৌঁছে যাবে আপনার দোরগোড়ায়।</div>
+      <ul class="bn">
+        <li><span class="check">✓</span> প্রতি অর্ডারে ১৫% ছাড় — সাশ্রয় নিশ্চিত</li>
+        <li><span class="check">✓</span> পণ্য ফুরিয়ে যাওয়ার চিন্তা নেই — স্বয়ংক্রিয় পুনরায় পাঠানো হবে</li>
+        <li><span class="check">✓</span> যেকোনো সময় পরিবর্তন, স্কিপ বা বাতিল করুন — কোনো শর্ত নেই</li>
+        <li><span class="check">✓</span> সাবস্ক্রিপশনে সম্পূর্ণ ফ্রি ডেলিভারি</li>
+        <li><span class="check">✓</span> নতুন পণ্য আসলে সাবস্ক্রাইবারদের জন্য এক্সক্লুসিভ প্রি-অর্ডার সুবিধা</li>
+      </ul>
+    </div>
+    <div class="sub-form">
+      <h3 class="bn">সাবস্ক্রাইব করুন</h3>
+      <div class="sub-f-desc bn">আপনার ইমেইল দিন এবং আজই ১৫% ছাড়ের কোড পান।</div>
+      <input type="text" placeholder="আপনার নাম" class="bn">
+      <input type="email" placeholder="আপনার ইমেইল" class="bn">
+      <input type="tel" placeholder="ফোন নম্বর (ঐচ্ছিক)" class="bn">
+      <button class="bn">১৫% ছাড়ের কোড পান →</button>
+      <div class="sub-note bn">কোনো স্প্যাম নেই। যেকোনো সময় আনসাবস্ক্রাইব করুন।</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS - SaaS Carousel -->
+<section class="reviews">
+  <div class="sh">
+    <h2 class="bn">গ্রাহকরা যা বলছেন</h2>
+    <div class="shb bn">হাজারো সন্তুষ্ট গ্রাহকের বিশ্বাস</div>
+  </div>
+  <div class="rev-hdr">
+    <div class="rev-score">
+      <div class="big">4.9</div>
+      <div class="stars">★★★★★</div>
+      <div class="count bn">৫,০০০+ রেটিং</div>
+    </div>
+    <div class="rev-divider"></div>
+    <div class="rev-features">
+      <div class="rev-feat"><div class="num bn">৯৮%</div><div class="lbl bn">মানে সন্তুষ্ট</div></div>
+      <div class="rev-feat"><div class="num bn">৯৫%</div><div class="lbl bn">পুনরায় কিনেছেন</div></div>
+      <div class="rev-feat"><div class="num bn">৯৭%</div><div class="lbl bn">ডেলিভারি সময়মতো</div></div>
+    </div>
+  </div>
+  <div class="carousel-wrap">
+    <div class="carousel-track">
+      <div class="rcard"><div class="rcard-top"><img class="rcard-avatar" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&h=100&fit=crop&crop=face" alt=""><div><div class="rcard-name bn">রাহেলা বেগম</div><div class="rcard-loc bn">ঢাকা</div></div></div><div class="rcard-stars">★★★★★</div><blockquote class="bn">অসাধারণ মান! পরিবারের সবাই সেন্ট্রাম ব্যবহার করছে। UK থেকে আমদানিকৃত বলে মান নিয়ে কোনো সন্দেহ নেই। ডেলিভারিও সময়মতো।</blockquote><div class="verified bn">✓ Verified Purchase</div></div>
+      <div class="rcard"><div class="rcard-top"><img class="rcard-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt=""><div><div class="rcard-name">Ahmed Karim</div><div class="rcard-loc">Chittagong</div></div></div><div class="rcard-stars">★★★★★</div><blockquote>Genuine UK products with authentic quality. The Omega-3 and Magnesium have made a real difference in my energy. Highly recommended!</blockquote><div class="verified">✓ Verified Purchase</div></div>
+      <div class="rcard"><div class="rcard-top"><img class="rcard-avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face" alt=""><div><div class="rcard-name bn">ফাতেমা আক্তার</div><div class="rcard-loc bn">সিলেট</div></div></div><div class="rcard-stars">★★★★★</div><blockquote class="bn">গর্ভাবস্থায় প্রেগনা কেয়ার নিচ্ছি, ডাক্তারও পরামর্শ দিয়েছেন। এত ভালো মানের সাপ্লিমেন্ট বাংলাদেশে পাব ভাবিনি!</blockquote><div class="verified bn">✓ Verified Purchase</div></div>
+      <div class="rcard"><div class="rcard-top"><img class="rcard-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=face" alt=""><div><div class="rcard-name bn">তানভীর হাসান</div><div class="rcard-loc bn">রাজশাহী</div></div></div><div class="rcard-stars">★★★★★</div><blockquote class="bn">কোলাজেন পেপটাইডস নিচ্ছি ৩ মাস হলো। ত্বক ও চুলের পরিবর্তন সত্যিই অনুভব করছি। প্রজন্মের পণ্যের মান চমৎকার।</blockquote><div class="verified bn">✓ Verified Purchase</div></div>
+      <div class="rcard"><div class="rcard-top"><img class="rcard-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop&crop=face" alt=""><div><div class="rcard-name bn">নুসরাত জাহান</div><div class="rcard-loc bn">খুলনা</div></div></div><div class="rcard-stars">★★★★★</div><blockquote class="bn">ভিটামিন বুস্ট ইফারভেসেন্ট ট্যাবলেট অফিসে কাজের ফাঁকে খেতে খুব সুবিধা। স্বাদও ভালো। এনার্জি লেভেল সত্যিই বেড়েছে।</blockquote><div class="verified bn">✓ Verified Purchase</div></div>
+      <div class="rcard"><div class="rcard-top"><img class="rcard-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt=""><div><div class="rcard-name bn">সাকিব আলম</div><div class="rcard-loc bn">চট্টগ্রাম</div></div></div><div class="rcard-stars">★★★★★</div><blockquote class="bn">গোল্ড স্ট্যান্ডার্ড হোয়েই প্রোটিন জিমে যাদের যান তাদের জন্য দারুণ। অরিজিনাল UK পণ্য, দাম যুক্তিসঙ্গত। সাপ্লিমেন্টে এখন শুধু প্রজন্ম।</blockquote><div class="verified bn">✓ Verified Purchase</div></div>
+      <!-- Duplicate -->
+      <div class="rcard"><div class="rcard-top"><img class="rcard-avatar" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&h=100&fit=crop&crop=face" alt=""><div><div class="rcard-name bn">রাহেলা বেগম</div><div class="rcard-loc bn">ঢাকা</div></div></div><div class="rcard-stars">★★★★★</div><blockquote class="bn">অসাধারণ মান! পরিবারের সবাই সেন্ট্রাম ব্যবহার করছে। UK থেকে আমদানিকৃত বলে মান নিয়ে কোনো সন্দেহ নেই।</blockquote><div class="verified bn">✓ Verified Purchase</div></div>
+      <div class="rcard"><div class="rcard-top"><img class="rcard-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt=""><div><div class="rcard-name">Ahmed Karim</div><div class="rcard-loc">Chittagong</div></div></div><div class="rcard-stars">★★★★★</div><blockquote>Genuine UK products with authentic quality. The Omega-3 and Magnesium have made a real difference in my energy. Highly recommended!</blockquote><div class="verified">✓ Verified Purchase</div></div>
+      <div class="rcard"><div class="rcard-top"><img class="rcard-avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face" alt=""><div><div class="rcard-name bn">ফাতেমা আক্তার</div><div class="rcard-loc bn">সিলেট</div></div></div><div class="rcard-stars">★★★★★</div><blockquote class="bn">গর্ভাবস্থায় প্রেগনা কেয়ার নিচ্ছি, ডাক্তারও পরামর্শ দিয়েছেন। এত ভালো মানের সাপ্লিমেন্ট বাংলাদেশে পাব ভাবিনি!</blockquote><div class="verified bn">✓ Verified Purchase</div></div>
+      <div class="rcard"><div class="rcard-top"><img class="rcard-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=face" alt=""><div><div class="rcard-name bn">তানভীর হাসান</div><div class="rcard-loc bn">রাজশাহী</div></div></div><div class="rcard-stars">★★★★★</div><blockquote class="bn">কোলাজেন পেপটাইডস নিচ্ছি ৩ মাস হলো। ত্বক ও চুলের পরিবর্তন সত্যিই অনুভব করছি। প্রজন্মের পণ্যের মান চমৎকার।</blockquote><div class="verified bn">✓ Verified Purchase</div></div>
+      <div class="rcard"><div class="rcard-top"><img class="rcard-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop&crop=face" alt=""><div><div class="rcard-name bn">নুসরাত জাহান</div><div class="rcard-loc bn">খুলনা</div></div></div><div class="rcard-stars">★★★★★</div><blockquote class="bn">ভিটামিন বুস্ট ইফারভেসেন্ট ট্যাবলেট অফিসে কাজের ফাঁকে খেতে খুব সুবিধা। স্বাদও ভালো। এনার্জি লেভেল সত্যিই বেড়েছে।</blockquote><div class="verified bn">✓ Verified Purchase</div></div>
+      <div class="rcard"><div class="rcard-top"><img class="rcard-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt=""><div><div class="rcard-name bn">সাকিব আলম</div><div class="rcard-loc bn">চট্টগ্রাম</div></div></div><div class="rcard-stars">★★★★★</div><blockquote class="bn">গোল্ড স্ট্যান্ডার্ড হোয়েই প্রোটিন জিমে যাদের যান তাদের জন্য দারুণ। অরিজিনাল UK পণ্য, দাম যুক্তিসঙ্গত।</blockquote><div class="verified bn">✓ Verified Purchase</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder">
+  <img src="http://localhost:8080/images/brand/hero-family.png" alt="">
+  <div class="founder-ov">
+    <div>
+      <h3 class="bn">প্রজন্ম কেন আলাদা?</h3>
+      <div class="f-bn bn">কেন হাজার হাজার স্বাস্থ্য সচেতন বাংলাদেশি পরিবার প্রজন্মকে বিশ্বাস করে — জানুন।</div>
+      <button class="btn-g bn">বিস্তারিত জানুন →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER - Paleovalley Style -->
+<footer class="footer">
+  <div class="ft-main">
+    <div class="ft-col">
+      <div class="ft-logo-area">
+        <img src="http://localhost:8080/images/brand/projonmo-logo.png" alt="Projonmo">
+        <div class="ft-brand">Projonmo</div>
+        <div class="ft-about bn">যুক্তরাজ্য থেকে আমদানিকৃত প্রিমিয়াম সাপ্লিমেন্ট। পরিবারের সবার জন্য বিশ্বস্ত পুষ্টি — শিশু থেকে বৃদ্ধ, জীবনের প্রতিটি ধাপে।</div>
+        <div class="ft-social">
+          <a href="#" title="Facebook">📘</a>
+          <a href="#" title="Instagram">📸</a>
+          <a href="#" title="WhatsApp">💬</a>
+        </div>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4 class="bn">দ্রুত লিংক</h4>
+      <a href="#" class="bn">হোম</a>
+      <a href="#" class="bn">সকল পণ্য</a>
+      <a href="#" class="bn">আমাদের সম্পর্কে</a>
+      <a href="#" class="bn">ব্লগ / স্বাস্থ্য টিপস</a>
+      <a href="#" class="bn">যোগাযোগ</a>
+    </div>
+    <div class="ft-col">
+      <h4 class="bn">টপ প্রোডাক্ট</h4>
+      <a href="#" class="bn">সেন্ট্রাম অ্যাডভান্স</a>
+      <a href="#" class="bn">ওমেগা-৩ ফিশ অয়েল</a>
+      <a href="#" class="bn">ভিটামিন ডি৩+কে২</a>
+      <a href="#" class="bn">কোলাজেন পেপটাইডস</a>
+      <a href="#" class="bn">ম্যাগনেসিয়াম গ্লাইসিনেট</a>
+      <a href="#" class="bn">গোল্ড স্ট্যান্ডার্ড হোয়েই</a>
+      <a href="#" class="bn">প্রেগনা কেয়ার</a>
+      <a href="#" class="bn">ওয়েলবেবি</a>
+    </div>
+    <div class="ft-col">
+      <h4 class="bn">এক্সক্লুসিভ অফার পান</h4>
+      <div class="ft-newsletter">
+        <p class="bn">আপনার ইমেইল দিন এবং এক্সক্লুসিভ অফার, স্বাস্থ্য টিপস ও পণ্য আপডেট সরাসরি পান।</p>
+        <input type="email" placeholder="আপনার ইমেইল দিন" class="bn">
+        <button class="bn">সাবস্ক্রাইব করুন</button>
+        <div class="ft-note bn">কোনো স্প্যাম নেই। যেকোনো সময় আনসাবস্ক্রাইব করুন।</div>
+      </div>
+    </div>
+  </div>
+  <hr class="ft-divider">
+  <div class="ft-bottom">
+    <div class="ft-copy">Copyright &copy; 2026 Projonmo. All rights reserved. &nbsp;|&nbsp; <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms &amp; Conditions</a> &nbsp;|&nbsp; <a href="#">Shipping Policy</a> &nbsp;|&nbsp; <a href="#">Health Disclaimer</a></div>
+    <div class="ft-pay">
+      <span>bKash</span><span>Nagad</span><span>COD</span><span>Visa / Mastercard</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

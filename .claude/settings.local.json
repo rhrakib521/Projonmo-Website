@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(pip install *)",
+      "Bash(bash *)",
+      "Bash(python -m http.server 8080 --directory public)",
+      "Bash(python -m http.server 8080 --bind 0.0.0.0)",
+      "Bash(start *)",
+      "Bash(where npx *)",
+      "Bash(npx --version)",
+      "Bash(npx playwright *)",
+      "Bash(node *)",
+      "Bash(npm install *)"
+    ]
+  }
+}

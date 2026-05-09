@@ -1,0 +1,863 @@
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #2d3748; background: #fff; }
+  .pv-font { font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif; }
+
+  /* Top Promo Banner */
+  .promo-banner {
+    background: #3a5a40;
+    color: #fff;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .promo-banner span { color: #a3d977; text-decoration: underline; cursor: pointer; }
+
+  /* Nav */
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    background: #fff;
+    border-bottom: 1px solid #e8e8e8;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, #0d4f6b, #1a8a5c);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-logo-icon svg { width: 20px; height: 20px; fill: white; }
+  .nav-logo-text {
+    font-size: 22px;
+    font-weight: 800;
+    color: #2d3748;
+    letter-spacing: -0.5px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a5568;
+  }
+  .nav-links span { cursor: pointer; transition: color 0.2s; }
+  .nav-links span:hover { color: #38a169; }
+  .nav-links .active { color: #38a169; border-bottom: 2px solid #38a169; padding-bottom: 2px; }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+    color: #4a5568;
+  }
+  .nav-right span { cursor: pointer; }
+  .cart-badge {
+    background: #38a169;
+    color: white;
+    border-radius: 50%;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .lang-switch {
+    background: #f7f7f7;
+    border: 1px solid #e2e8f0;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Hero Section - PPTX concept: family photo + headline */
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 560px;
+    display: flex;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1581579438747-104c53d7fbc4?w=1600&q=80') center/cover no-repeat;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(26,58,42,0.88) 0%, rgba(26,58,42,0.65) 40%, rgba(26,58,42,0.2) 70%, transparent 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 80px;
+    max-width: 580px;
+    color: white;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(163,217,119,0.2);
+    border: 1px solid rgba(163,217,119,0.4);
+    color: #a3d977;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    width: fit-content;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: #a3d977;
+  }
+  .hero p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 28px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #38a169;
+    color: white;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    width: fit-content;
+    transition: background 0.2s;
+  }
+  .hero-cta:hover { background: #2f855a; }
+
+  /* Section headings - Paleovalley style: centered, uppercase */
+  .section-heading {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #2d3748;
+    margin-bottom: 40px;
+  }
+
+  /* Best Sellers - exact Paleovalley product grid */
+  .best-sellers {
+    padding: 60px 48px;
+    background: #fff;
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .product-card {
+    text-align: center;
+    cursor: pointer;
+  }
+  .product-card-img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: #f7f7f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .product-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 4px;
+  }
+  .product-card .card-meta {
+    font-size: 13px;
+    color: #718096;
+    margin-bottom: 10px;
+  }
+  .product-card .card-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #38a169;
+    margin-bottom: 12px;
+  }
+  .shop-now-btn {
+    display: inline-block;
+    background: #38a169;
+    color: white;
+    padding: 10px 28px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .shop-now-btn:hover { background: #2f855a; }
+
+  /* Landscape Divider - Paleovalley style nature illustration */
+  .landscape-divider {
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(180deg, #1a3a2a 0%, #2d5a3a 30%, #3a7a4a 60%, #4a9a5a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .landscape-divider svg { width: 100%; height: 100%; }
+
+  /* Category Section - "EAT CONSCIOUSLY, LIVE VIBRANTLY" style */
+  .category-section {
+    padding: 60px 48px;
+    background: #fff;
+  }
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .category-card {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    height: 300px;
+    cursor: pointer;
+  }
+  .category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .category-card:hover img { transform: scale(1.05); }
+  .category-card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white;
+  }
+  .category-card-overlay h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .category-card-overlay span {
+    font-size: 12px;
+    text-decoration: underline;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Value Props - 3 column like Paleovalley */
+  .value-props {
+    padding: 60px 48px;
+    background: #f9fafb;
+  }
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .value-item img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    margin-bottom: 16px;
+  }
+  .value-item h3 {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #2d3748;
+    margin-bottom: 10px;
+  }
+  .value-item p {
+    font-size: 14px;
+    color: #718096;
+    line-height: 1.6;
+  }
+
+  /* Subscribe Section - green background */
+  .subscribe-section {
+    background: #38a169;
+    padding: 50px 48px;
+    color: white;
+  }
+  .subscribe-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+  .subscribe-text { flex: 1; }
+  .subscribe-text h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .subscribe-text ul {
+    list-style: none;
+    font-size: 14px;
+    line-height: 2;
+  }
+  .subscribe-text li::before {
+    content: "✓ ";
+    font-weight: bold;
+  }
+
+  /* Testimonials */
+  .testimonials {
+    padding: 60px 48px;
+    background: #fff;
+  }
+  .testimonial-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .testimonial-header h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #2d3748;
+    margin-bottom: 4px;
+  }
+  .stars {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin-bottom: 8px;
+  }
+  .stars span { color: #ecc94b; font-size: 18px; }
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .testimonial-card {
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+  }
+  .testimonial-card .quote-icon {
+    font-size: 32px;
+    color: #38a169;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+  .testimonial-card blockquote {
+    font-size: 14px;
+    color: #4a5568;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .testimonial-card .author {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2d3748;
+  }
+  .testimonial-card .author-sub {
+    font-size: 12px;
+    color: #a0aec0;
+  }
+
+  /* Founder Section */
+  .founder-section {
+    position: relative;
+    height: 400px;
+    background: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1600&q=80') center/cover no-repeat;
+  }
+  .founder-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+  }
+  .founder-content h3 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .founder-content p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 20px;
+  }
+  .founder-content button {
+    background: #38a169;
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+
+  /* Footer */
+  .site-footer {
+    background: #f9fafb;
+    border-top: 1px solid #e2e8f0;
+  }
+  .footer-fruit {
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(90deg, #38a169 0%, #4a9a5a 25%, #5ab06a 50%, #4a9a5a 75%, #38a169 100%);
+    opacity: 0.3;
+  }
+  .footer-main {
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-col h4 {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #2d3748;
+    margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 13px;
+    color: #718096;
+    text-decoration: none;
+    line-height: 2;
+  }
+  .footer-col a:hover { color: #38a169; }
+  .footer-newsletter input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .footer-newsletter button {
+    width: 100%;
+    background: #38a169;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .footer-bottom {
+    border-top: 1px solid #e2e8f0;
+    padding: 20px 48px;
+    text-align: center;
+    font-size: 12px;
+    color: #a0aec0;
+  }
+  .footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .footer-social a {
+    width: 32px; height: 32px;
+    background: #e2e8f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+</style>
+
+<!-- PROMO BANNER - Paleovalley style -->
+<div class="promo-banner">
+  🎊 <strong>Projonmo Supplements:</strong> <em>Save up to 20% on your first order!</em>
+  &nbsp;&nbsp;<span>SHOW OFFER</span>
+</div>
+
+<!-- NAVIGATION - Paleovalley style mega menu nav -->
+<div class="nav-bar">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+    </div>
+    <span class="nav-logo-text">Projonmo</span>
+  </div>
+  <div class="nav-links">
+    <span>Multivitamin</span>
+    <span>High Performance</span>
+    <span>Youth & Radiance</span>
+    <span>Mother & Child</span>
+    <span>All Products</span>
+    <span>Contact</span>
+  </div>
+  <div class="nav-right">
+    <span class="lang-switch">EN / বাং</span>
+    <span>👤 Login</span>
+    <span>🔍</span>
+    <span>🛒 <span class="cart-badge">0</span></span>
+  </div>
+</div>
+
+<!-- HERO - PPTX concept: family wellness + photo background -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🇬🇧 100% Imported from UK</div>
+    <h1>
+      আপনার পুরো পরিবারের জন্য<br>
+      <em>পুষ্টি নিশ্চিত করি</em>
+    </h1>
+    <p>
+      Premium quality supplements imported from the United Kingdom. Trusted nutrition for every stage of life — from babies to seniors. Authentic products, delivered across Bangladesh.
+    </p>
+    <button class="hero-cta">
+      Shop Now →
+    </button>
+  </div>
+</div>
+
+<!-- BEST SELLERS - exact Paleovalley 4-column grid -->
+<div class="best-sellers">
+  <div class="section-heading">Best Sellers</div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80" alt="Centrum Men">
+      </div>
+      <h3>Centrum Men</h3>
+      <div class="card-meta">60 Tablets | Multivitamin</div>
+      <div class="card-price">৳ 3,000</div>
+      <span class="shop-now-btn">Shop Now</span>
+    </div>
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1559757175-7cb056fba93d?w=400&q=80" alt="Omega 3">
+      </div>
+      <h3>Omega 3 Fish Oil</h3>
+      <div class="card-meta">100 Softgel | High Performance</div>
+      <div class="card-price">৳ 3,850</div>
+      <span class="shop-now-btn">Shop Now</span>
+    </div>
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1607004468138-e7e23ea26947?w=400&q=80" alt="Collagen">
+      </div>
+      <h3>Collagen Peptides</h3>
+      <div class="card-meta">264 Gm | Youth & Radiance</div>
+      <div class="card-price">৳ 7,500</div>
+      <span class="shop-now-btn">Shop Now</span>
+    </div>
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1550572017-edd951aa8f72?w=400&q=80" alt="Magnesium">
+      </div>
+      <h3>Magnesium Glycinate</h3>
+      <div class="card-meta">180 Tablets | High Performance</div>
+      <div class="card-price">৳ 5,600</div>
+      <span class="shop-now-btn">Shop Now</span>
+    </div>
+  </div>
+</div>
+
+<!-- LANDSCAPE DIVIDER - Paleovalley nature illustration style -->
+<div style="width:100%;height:100px;background:#1a3a2a;position:relative;overflow:hidden;">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" style="width:100%;height:100%;">
+    <path d="M0,100 L0,60 Q120,20 240,50 Q360,80 480,40 Q600,10 720,45 Q840,75 960,35 Q1080,5 1200,50 Q1320,80 1440,55 L1440,100 Z" fill="#2d5a3a"/>
+    <path d="M0,100 L0,70 Q180,40 360,65 Q540,90 720,55 Q900,25 1080,60 Q1260,85 1440,65 L1440,100 Z" fill="#3a7a4a"/>
+    <path d="M0,100 L0,80 Q200,60 400,78 Q600,95 800,72 Q1000,50 1200,75 Q1350,90 1440,80 L1440,100 Z" fill="#4a9a5a"/>
+    <!-- Trees -->
+    <polygon points="60,50 65,30 70,50" fill="#1a3a2a"/>
+    <polygon points="100,55 105,38 110,55" fill="#1a3a2a"/>
+    <polygon points="180,58 185,42 190,58" fill="#1a3a2a"/>
+    <polygon points="300,52 305,35 310,52" fill="#1a3a2a"/>
+    <polygon points="450,48 455,32 460,48" fill="#1a3a2a"/>
+    <polygon points="550,55 555,40 560,55" fill="#1a3a2a"/>
+    <polygon points="700,50 705,33 710,50" fill="#1a3a2a"/>
+    <polygon points="850,52 855,36 860,52" fill="#1a3a2a"/>
+    <polygon points="1000,48 1005,32 1010,48" fill="#1a3a2a"/>
+    <polygon points="1150,52 1155,36 1160,52" fill="#1a3a2a"/>
+    <polygon points="1300,50 1305,34 1310,50" fill="#1a3a2a"/>
+  </svg>
+</div>
+
+<!-- NEW ARRIVALS - Paleovalley "NEW IN THE VALLEY" style -->
+<div style="padding:60px 48px;background:#fff;">
+  <div class="section-heading">New Arrivals</div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80" alt="Vitamin D3+K2">
+      </div>
+      <h3>Vitamin D3 + K2</h3>
+      <div class="card-meta">120 Capsules | High Performance</div>
+      <div class="card-price">৳ 4,600</div>
+      <span class="shop-now-btn">Shop Now</span>
+    </div>
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&q=80" alt="Nature's Bounty">
+      </div>
+      <h3>Hair, Skin & Nails Gummies</h3>
+      <div class="card-meta">60 Gummies | Youth & Radiance</div>
+      <div class="card-price">৳ 5,200</div>
+      <span class="shop-now-btn">Shop Now</span>
+    </div>
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80" alt="Centrum Women">
+      </div>
+      <h3>Centrum Women</h3>
+      <div class="card-meta">60 Tablets | Multivitamin</div>
+      <div class="card-price">৳ 3,000</div>
+      <span class="shop-now-btn">Shop Now</span>
+    </div>
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?w=400&q=80" alt="Whey Protein">
+      </div>
+      <h3>Gold Standard Whey</h3>
+      <div class="card-meta">465 Gm | High Performance</div>
+      <div class="card-price">৳ 3,400</div>
+      <span class="shop-now-btn">Shop Now</span>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY SECTION - "EAT CONSCIOUSLY, LIVE VIBRANTLY" Paleovalley style -->
+<div class="category-section">
+  <div class="section-heading">Shop by Category</div>
+  <div class="category-grid">
+    <div class="category-card">
+      <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&q=80" alt="Multivitamin">
+      <div class="category-card-overlay">
+        <h3>Multivitamin</h3>
+        <span>Shop Now</span>
+      </div>
+    </div>
+    <div class="category-card">
+      <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80" alt="High Performance">
+      <div class="category-card-overlay">
+        <h3>High Performance</h3>
+        <span>Shop Now</span>
+      </div>
+    </div>
+    <div class="category-card">
+      <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=400&q=80" alt="Youth & Radiance">
+      <div class="category-card-overlay">
+        <h3>Youth & Radiance</h3>
+        <span>Shop Now</span>
+      </div>
+    </div>
+    <div class="category-card">
+      <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=400&q=80" alt="Mother & Child">
+      <div class="category-card-overlay">
+        <h3>Mother & Child</h3>
+        <span>Shop Now</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VALUE PROPS - 3 column like Paleovalley -->
+<div class="value-props">
+  <div class="value-grid">
+    <div class="value-item">
+      <div style="font-size:40px;margin-bottom:12px;">🇬🇧</div>
+      <h3>100% UK Imported</h3>
+      <p>All Projonmo products are authentic, imported directly from the United Kingdom. No counterfeits, no compromises — ever!</p>
+    </div>
+    <div class="value-item">
+      <div style="font-size:40px;margin-bottom:12px;">🔬</div>
+      <h3>Lab Tested Quality</h3>
+      <p>Every product goes through rigorous quality checks. We bring you supplements that meet the highest international safety and purity standards.</p>
+    </div>
+    <div class="value-item">
+      <div style="font-size:40px;margin-bottom:12px;">👨‍👩‍👧‍👦</div>
+      <h3>Nutrition for the Full Family</h3>
+      <p>From prenatal care to senior wellness — Projonmo was founded to make premium nutrition accessible for every Bangladeshi family.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SUBSCRIBE - green bg like Paleovalley -->
+<div class="subscribe-section">
+  <div class="subscribe-inner">
+    <div class="subscribe-text">
+      <h2>Subscribe & Save</h2>
+      <ul>
+        <li>Save 15% on every order</li>
+        <li>Never worry about running out</li>
+        <li>Swap, skip or cancel anytime</li>
+        <li>Free delivery on subscriptions</li>
+      </ul>
+    </div>
+    <div style="flex:1;text-align:center;">
+      <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&q=80" alt="Subscribe" style="border-radius:12px;max-width:280px;">
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials">
+  <div class="testimonial-header">
+    <div class="stars">
+      <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+    </div>
+    <h2>Over 1,000 Happy Customers Like You</h2>
+    <div style="font-size:13px;color:#718096;margin-top:4px;">5,000+ Ratings</div>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <div class="quote-icon">"</div>
+      <div class="stars" style="justify-content:flex-start;">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <blockquote>
+        অসাধারণ পণ্য! আমার পুরো পরিবার Centrum ব্যবহার করছে। UK থেকে imported হওয়ায় quality অত্যন্ত ভালো। Delivery-ও দ্রুত।
+      </blockquote>
+      <div class="author">রাহেলা বেগম</div>
+      <div class="author-sub">Dhaka, Bangladesh</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-icon">"</div>
+      <div class="stars" style="justify-content:flex-start;">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <blockquote>
+        Genuine UK products with authentic quality. The Omega 3 and Magnesium have made a real difference in my energy levels. Highly recommended!
+      </blockquote>
+      <div class="author">Ahmed Karim</div>
+      <div class="author-sub">Chittagong, Bangladesh</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-icon">"</div>
+      <div class="stars" style="justify-content:flex-start;">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <blockquote>
+        গর্ভাবস্থায় Pregna Care নিচ্ছি। ডাক্তারও পরামর্শ দিয়েছেন। Projonmo-তে এত ভালো পণ্য পাওয়া যায় ভাবিনি!
+      </blockquote>
+      <div class="author">ফাতেমা আক্তার</div>
+      <div class="author-sub">Sylhet, Bangladesh</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOUNDER SECTION - Paleovalley style full-width photo -->
+<div class="founder-section">
+  <div class="founder-overlay">
+    <div class="founder-content">
+      <h3>The Projonmo Difference</h3>
+      <p>Learn why our values have thousands of health-conscious Bangladeshi families trusting Projonmo.</p>
+      <button>Learn More</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER - Paleovalley style -->
+<div class="site-footer">
+  <div class="footer-fruit"></div>
+  <div class="footer-main">
+    <div class="footer-col">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <div style="width:30px;height:30px;background:linear-gradient(135deg,#0d4f6b,#1a8a5c);border-radius:50%;"></div>
+        <span style="font-weight:800;font-size:18px;color:#2d3748;">Projonmo</span>
+      </div>
+      <div class="footer-social">
+        <a href="#">📘</a>
+        <a href="#">📸</a>
+        <a href="#">🐦</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Home</a>
+      <a href="#">All Products</a>
+      <a href="#">About Us</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="#">Multivitamin</a>
+      <a href="#">High Performance</a>
+      <a href="#">Youth & Radiance</a>
+      <a href="#">Mother & Child</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get Exclusive Deals & More</h4>
+      <div class="footer-newsletter">
+        <input type="email" placeholder="আপনার ইমেইল দিন">
+        <button>Subscribe</button>
+      </div>
+      <p style="font-size:11px;color:#a0aec0;margin-top:8px;">Get exclusive deals, health tips, and product updates</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Projonmo. All rights reserved. | Privacy Policy | Terms & Conditions | Shipping Policy | Health Disclaimer
+    <br><span style="margin-top:8px;display:inline-block;font-size:11px;">Accepted Payments: bKash | Nagad | COD | Visa/Mastercard</span>
+  </div>
+</div>
